@@ -117,13 +117,15 @@ const { parks, home } = Astro.props;
   L.control
     .zoom({ zoomInTitle: "Ingrandisci", zoomOutTitle: "Riduci" })
     .addTo(map);
+  // Mantieni la carta di riserva sotto le tile stradali (z-index 200).
+  map.createPane("fallbackPane").style.zIndex = "150";
   L.imageOverlay(
     "/base.svg",
     [
       [30, -10],
       [55, 35],
     ],
-    { attribution: "Natural Earth" },
+    { pane: "fallbackPane", attribution: "Natural Earth" },
   ).addTo(map);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     attribution:
