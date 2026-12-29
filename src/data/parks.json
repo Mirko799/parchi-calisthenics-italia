@@ -1191,5 +1191,449 @@
     "access": "gratuito",
     "google_maps_url": "https://www.google.com/maps/search/?api=1&query=39.2332,9.1124",
     "last_verified": null
+  },
+  {
+    "id": 41,
+    "slug": "pineta-di-barcola-trieste",
+    "name": "Pineta di Barcola",
+    "city": "Trieste",
+    "city_slug": "trieste",
+    "province": "TS",
+    "region": "Friuli-Venezia Giulia",
+    "region_slug": "friuli-venezia-giulia",
+    "address": "Viale Miramare",
+    "latitude": 45.6796,
+    "longitude": 13.7504,
+    "description": "A Trieste, la Pineta di Barcola offre ombra per gli esercizi a corpo libero dopo una corsa sul lungomare verso Miramare. Posizione indicativa del parco. Attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": true,
+      "rubber_floor": false,
+      "parking": false,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=45.6796,13.7504",
+    "last_verified": null
+  },
+  {
+    "id": 42,
+    "slug": "parco-moretti-udine",
+    "name": "Parco Moretti",
+    "city": "Udine",
+    "city_slug": "udine",
+    "province": "UD",
+    "region": "Friuli-Venezia Giulia",
+    "region_slug": "friuli-venezia-giulia",
+    "address": "Via Mentana",
+    "latitude": 46.0613,
+    "longitude": 13.2205,
+    "description": "A ovest del centro di Udine, entra al Parco Moretti da via Mentana per alternare un giro sui vialetti e un circuito a corpo libero. Posizione indicativa del parco. Attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele",
+      "panca-addominali"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": true,
+      "rubber_floor": false,
+      "parking": false,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=46.0613,13.2205",
+    "last_verified": null
+  },
+  {
+    "id": 43,
+    "slug": "parco-delle-albere-trento",
+    "name": "Parco delle Albere",
+    "city": "Trento",
+    "city_slug": "trento",
+    "province": "TN",
+    "region": "Trentino-Alto Adige",
+    "region_slug": "trentino-alto-adige",
+    "address": "Corso del Lavoro e della Scienza",
+    "latitude": 46.0629,
+    "longitude": 11.1141,
+    "description": "A Trento, il Parco delle Albere vicino al MUSE è comodo per combinare una seduta di calisthenics con un tratto della ciclabile dell’Adige. Posizione indicativa del parco. Attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": true,
+      "rubber_floor": false,
+      "parking": true,
+      "shade": false
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=46.0629,11.1141",
+    "last_verified": null
+  },
+  {
+    "id": 44,
+    "slug": "prati-del-talvera-bolzano",
+    "name": "Prati del Talvera",
+    "city": "Bolzano",
+    "city_slug": "bolzano",
+    "province": "BZ",
+    "region": "Trentino-Alto Adige",
+    "region_slug": "trentino-alto-adige",
+    "address": "Passeggiata Lungotalvera Bolzano",
+    "latitude": 46.5042,
+    "longitude": 11.3473,
+    "description": "Dal ponte Talvera di Bolzano segui la passeggiata verso nord per riscaldarti a passo veloce prima degli esercizi sui prati. Posizione indicativa del parco. Attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele",
+      "spalliera"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": true,
+      "rubber_floor": false,
+      "parking": false,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=46.5042,11.3473",
+    "last_verified": null
+  },
+  {
+    "id": 45,
+    "slug": "parco-di-monza",
+    "name": "Parco di Monza",
+    "city": "Monza",
+    "city_slug": "monza",
+    "province": "MB",
+    "region": "Lombardia",
+    "region_slug": "lombardia",
+    "address": "Viale Brianza, Porta Monza",
+    "latitude": 45.5975,
+    "longitude": 9.2734,
+    "description": "Per allenarti al Parco di Monza, parti da Porta Monza e usa i viali alberati per alternare corsa leggera e serie a corpo libero. Posizione indicativa del parco. Attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele",
+      "panca-addominali"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": true,
+      "rubber_floor": false,
+      "parking": true,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=45.5975,9.2734",
+    "last_verified": null
+  },
+  {
+    "id": 46,
+    "slug": "parco-teodorico-ravenna",
+    "name": "Parco Teodorico",
+    "city": "Ravenna",
+    "city_slug": "ravenna",
+    "province": "RA",
+    "region": "Emilia-Romagna",
+    "region_slug": "emilia-romagna",
+    "address": "Via delle Industrie",
+    "latitude": 44.4265,
+    "longitude": 12.209,
+    "description": "A Ravenna, i percorsi del Parco Teodorico vicino al Mausoleo permettono di abbinare una camminata di riscaldamento al fitness all’aperto. Posizione indicativa del parco. Attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": false,
+      "rubber_floor": false,
+      "parking": true,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=44.4265,12.209",
+    "last_verified": null
+  },
+  {
+    "id": 47,
+    "slug": "parco-delle-caprette-reggio-emilia",
+    "name": "Parco delle Caprette",
+    "city": "Reggio Emilia",
+    "city_slug": "reggio-emilia",
+    "province": "RE",
+    "region": "Emilia-Romagna",
+    "region_slug": "emilia-romagna",
+    "address": "Via Monte Cisa",
+    "latitude": 44.6812,
+    "longitude": 10.6228,
+    "description": "A Reggio Emilia, raggiungi il Parco delle Caprette lungo il torrente Crostolo per inserire esercizi di forza nel percorso della passeggiata Estense. Posizione indicativa del parco. Attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele",
+      "spalliera"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": true,
+      "rubber_floor": false,
+      "parking": false,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=44.6812,10.6228",
+    "last_verified": null
+  },
+  {
+    "id": 48,
+    "slug": "parco-urbano-giorgio-bassani-ferrara",
+    "name": "Parco Urbano Giorgio Bassani",
+    "city": "Ferrara",
+    "city_slug": "ferrara",
+    "province": "FE",
+    "region": "Emilia-Romagna",
+    "region_slug": "emilia-romagna",
+    "address": "Via Riccardo Bacchelli",
+    "latitude": 44.8535,
+    "longitude": 11.6221,
+    "description": "A Ferrara, i prati del Parco Bassani a nord delle mura sono una tappa comoda per dedicare una pausa della corsa al calisthenics. Posizione indicativa del parco. Attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele",
+      "panca-addominali"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": true,
+      "rubber_floor": false,
+      "parking": true,
+      "shade": false
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=44.8535,11.6221",
+    "last_verified": null
+  },
+  {
+    "id": 49,
+    "slug": "parco-del-mare-marina-centro-rimini",
+    "name": "Parco del Mare – Marina Centro",
+    "city": "Rimini",
+    "city_slug": "rimini",
+    "province": "RN",
+    "region": "Emilia-Romagna",
+    "region_slug": "emilia-romagna",
+    "address": "Lungomare Augusto Murri",
+    "latitude": 44.065,
+    "longitude": 12.587,
+    "description": "Sul lungomare di Rimini, il tratto di Marina Centro permette di alternare allenamento a corpo libero e corsa sul percorso pedonale. In estate scegli le ore fresche. Posizione indicativa del parco. Attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele",
+      "spalliera"
+    ],
+    "features": {
+      "lighting": true,
+      "water_fountain": true,
+      "rubber_floor": false,
+      "parking": false,
+      "shade": false
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=44.065,12.587",
+    "last_verified": null
+  },
+  {
+    "id": 50,
+    "slug": "percorso-verde-di-pian-di-massiano-perugia",
+    "name": "Percorso Verde di Pian di Massiano",
+    "city": "Perugia",
+    "city_slug": "perugia",
+    "province": "PG",
+    "region": "Umbria",
+    "region_slug": "umbria",
+    "address": "Viale Pietro Conti",
+    "latitude": 43.1201,
+    "longitude": 12.35,
+    "description": "A Perugia, il Percorso Verde di Pian di Massiano vicino allo stadio Curi offre tratti pianeggianti per riscaldarsi prima di un circuito di calisthenics. Posizione indicativa del parco. Attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele",
+      "panca-addominali"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": true,
+      "rubber_floor": false,
+      "parking": true,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=43.1201,12.35",
+    "last_verified": null
+  },
+  {
+    "id": 51,
+    "slug": "parco-della-cittadella-ancona",
+    "name": "Parco della Cittadella",
+    "city": "Ancona",
+    "city_slug": "ancona",
+    "province": "AN",
+    "region": "Marche",
+    "region_slug": "marche",
+    "address": "Via Circonvallazione",
+    "latitude": 43.6103,
+    "longitude": 13.5095,
+    "description": "Ad Ancona, i dislivelli del Parco della Cittadella si prestano a brevi salite a passo sostenuto tra le serie di esercizi a corpo libero. Posizione indicativa del parco. Attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": false,
+      "rubber_floor": false,
+      "parking": false,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=43.6103,13.5095",
+    "last_verified": null
+  },
+  {
+    "id": 52,
+    "slug": "pineta-dannunziana-pescara",
+    "name": "Pineta Dannunziana",
+    "city": "Pescara",
+    "city_slug": "pescara",
+    "province": "PE",
+    "region": "Abruzzo",
+    "region_slug": "abruzzo",
+    "address": "Viale della Pineta",
+    "latitude": 42.447,
+    "longitude": 14.234,
+    "description": "A Pescara sud, scegli i tratti accessibili della Pineta Dannunziana vicino allo stadio Adriatico per una sessione di fitness all’ombra dei pini. Posizione indicativa del parco. Attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele",
+      "panca-addominali"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": false,
+      "rubber_floor": false,
+      "parking": true,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=42.447,14.234",
+    "last_verified": null
+  },
+  {
+    "id": 53,
+    "slug": "parco-sandro-pertini-parterre-livorno",
+    "name": "Parco Sandro Pertini – Parterre",
+    "city": "Livorno",
+    "city_slug": "livorno",
+    "province": "LI",
+    "region": "Toscana",
+    "region_slug": "toscana",
+    "address": "Viale Carducci",
+    "latitude": 43.5525,
+    "longitude": 10.322,
+    "description": "A Livorno, il Parterre lungo viale Carducci è una tappa verde tra la stazione e il centro per una breve seduta a corpo libero. Posizione indicativa del parco. Attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": true,
+      "rubber_floor": false,
+      "parking": false,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=43.5525,10.322",
+    "last_verified": null
+  },
+  {
+    "id": 54,
+    "slug": "parco-delle-piagge-pisa",
+    "name": "Parco delle Piagge",
+    "city": "Pisa",
+    "city_slug": "pisa",
+    "province": "PI",
+    "region": "Toscana",
+    "region_slug": "toscana",
+    "address": "Viale delle Piagge",
+    "latitude": 43.7061,
+    "longitude": 10.4208,
+    "description": "A Pisa, segui il viale alberato delle Piagge lungo l’Arno per abbinare una corsa in piano agli esercizi di calisthenics. Posizione indicativa del parco. Attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele",
+      "spalliera"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": true,
+      "rubber_floor": false,
+      "parking": false,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=43.7061,10.4208",
+    "last_verified": null
+  },
+  {
+    "id": 55,
+    "slug": "cascine-di-tavola-prato",
+    "name": "Cascine di Tavola",
+    "city": "Prato",
+    "city_slug": "prato",
+    "province": "PO",
+    "region": "Toscana",
+    "region_slug": "toscana",
+    "address": "Via Traversa del Crocifisso",
+    "latitude": 43.835,
+    "longitude": 11.073,
+    "description": "A Prato sud, entra alle Cascine di Tavola da via Traversa del Crocifisso e sfrutta i lunghi viali per intervallare camminata veloce e allenamento a corpo libero. Posizione indicativa del parco. Attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": false,
+      "rubber_floor": false,
+      "parking": true,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=43.835,11.073",
+    "last_verified": null
   }
 ]
