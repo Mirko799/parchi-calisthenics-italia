@@ -1,5 +1,6 @@
 ---
 import Layout from "../components/Layout.astro";
+const email = import.meta.env.PUBLIC_REPORT_EMAIL?.trim() || "mirkomma79@gmail.com";
 ---
 
 <Layout
@@ -10,11 +11,12 @@ import Layout from "../components/Layout.astro";
     <h1>Segnala un parco</h1>
     <p>
       Proponi una nuova area fitness o correggi una scheda. Controlla la bozza e
-      inviala dalla tua app di posta.
+      inviala dalla tua app di posta. Puoi anche scrivere direttamente a
+      <a class="underline" href={"mailto:" + email}>{email}</a>.
     </p>
     <form
       class="panel mt-6 font-bold"
-      data-email={import.meta.env.PUBLIC_REPORT_EMAIL}
+      data-email={email}
     >
       <label>
         Nome del parco
@@ -66,12 +68,11 @@ import Layout from "../components/Layout.astro";
     const text = Array.from(new FormData(form), ([k, v]) => k + ": " + v).join(
       "\n",
     );
-    form.querySelector("p")!.textContent = form.dataset.email
-      ? "Completa l’invio nella tua app di posta."
-      : "Demo · Il destinatario va inserito manualmente nella bozza.";
+    form.querySelector("p")!.textContent =
+      "Completa l’invio nella tua app di posta.";
     location.href =
       "mailto:" +
-      (form.dataset.email || "") +
+      form.dataset.email +
       "?subject=" +
       encodeURIComponent(document.title) +
       "&body=" +

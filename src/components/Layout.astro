@@ -6,6 +6,7 @@ import "@fontsource-variable/manrope";
 import "@fontsource/barlow-condensed/800.css";
 import "../style.css";
 const { title, description, schema } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
 <!doctype html>
@@ -15,13 +16,14 @@ const { title, description, schema } = Astro.props;
     <meta name="viewport" content="width=device-width" />
     <title>{title} | ParchiCalisthenics</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="canonical" href={canonical} />
     {schema && (
       <script
         type="application/ld+json"
         set:html={JSON.stringify({
           "@context": "https://schema.org",
           ...schema,
+          url: canonical,
         }).replaceAll("<", "\\u003c")}
       />
     )}
