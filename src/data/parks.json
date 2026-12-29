@@ -807,5 +807,389 @@
     "access": "gratuito",
     "google_maps_url": "https://www.google.com/maps/search/?api=1&query=40.8575,14.3405",
     "last_verified": null
+  },
+  {
+    "id": 28,
+    "slug": "parco-san-giacomo-verona",
+    "name": "Parco San Giacomo",
+    "city": "Verona",
+    "city_slug": "verona",
+    "province": "VR",
+    "region": "Veneto",
+    "region_slug": "veneto",
+    "address": "Via San Giacomo",
+    "latitude": 45.4076,
+    "longitude": 10.9946,
+    "description": "A Borgo Roma, nel sud di Verona, puoi usare i vialetti del Parco San Giacomo per riscaldarti prima di un circuito a corpo libero. Pin indicativo del parco. Attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": true,
+      "rubber_floor": false,
+      "parking": true,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=45.4076,10.9946",
+    "last_verified": null
+  },
+  {
+    "id": 29,
+    "slug": "parco-brentella-padova",
+    "name": "Parco Brentella – Centro sportivo Filippo Raciti",
+    "city": "Padova",
+    "city_slug": "padova",
+    "province": "PD",
+    "region": "Veneto",
+    "region_slug": "veneto",
+    "address": "Via Pelosa, 74",
+    "latitude": 45.4081,
+    "longitude": 11.8264,
+    "description": "Per allenarti all’aperto a Padova ovest, raggiungi il centro sportivo Raciti da via Pelosa e alterna serie di calisthenics e corsa lungo il Brentella. Pin indicativo del parco. Attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele",
+      "spalliera"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": true,
+      "rubber_floor": false,
+      "parking": true,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=45.4081,11.8264",
+    "last_verified": null
+  },
+  {
+    "id": 30,
+    "slug": "parco-san-giuliano-venezia",
+    "name": "Parco San Giuliano",
+    "city": "Venezia",
+    "city_slug": "venezia",
+    "province": "VE",
+    "region": "Veneto",
+    "region_slug": "veneto",
+    "address": "Via San Giuliano, Mestre",
+    "latitude": 45.4675,
+    "longitude": 12.2776,
+    "description": "A Mestre, sulla laguna di Venezia, il Parco San Giuliano offre lunghi percorsi pianeggianti per abbinare corsa e allenamento a corpo libero. Pin indicativo del parco. Attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": true,
+      "rubber_floor": false,
+      "parking": true,
+      "shade": false
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=45.4675,12.2776",
+    "last_verified": null
+  },
+  {
+    "id": 31,
+    "slug": "parco-querini-vicenza",
+    "name": "Parco Querini",
+    "city": "Vicenza",
+    "city_slug": "vicenza",
+    "province": "VI",
+    "region": "Veneto",
+    "region_slug": "veneto",
+    "address": "Viale Rodolfi",
+    "latitude": 45.5559,
+    "longitude": 11.5491,
+    "description": "A pochi passi dal centro di Vicenza, entra da viale Rodolfi e percorri i viali alberati del Parco Querini prima degli esercizi di forza. Pin indicativo del parco. Attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": true,
+      "rubber_floor": false,
+      "parking": false,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=45.5559,11.5491",
+    "last_verified": null
+  },
+  {
+    "id": 32,
+    "slug": "fascia-di-rispetto-di-pra-genova",
+    "name": "Fascia di rispetto di Pra’",
+    "city": "Genova",
+    "city_slug": "genova",
+    "province": "GE",
+    "region": "Liguria",
+    "region_slug": "liguria",
+    "address": "Via Pra’",
+    "latitude": 44.4229,
+    "longitude": 8.7868,
+    "description": "A Genova Pra’, la passeggiata lungo il canale di calma permette di intervallare la corsa sul lungomare con esercizi a corpo libero. Pin indicativo del parco. Attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele"
+    ],
+    "features": {
+      "lighting": true,
+      "water_fountain": false,
+      "rubber_floor": false,
+      "parking": true,
+      "shade": false
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=44.4229,8.7868",
+    "last_verified": null
+  },
+  {
+    "id": 33,
+    "slug": "parco-delle-cave-brescia",
+    "name": "Parco delle Cave",
+    "city": "Brescia",
+    "city_slug": "brescia",
+    "province": "BS",
+    "region": "Lombardia",
+    "region_slug": "lombardia",
+    "address": "Via Cerca",
+    "latitude": 45.5085,
+    "longitude": 10.2526,
+    "description": "Nel sud-est di Brescia, usa l’accesso di via Cerca per una sessione di fitness all’aperto sui percorsi intorno al lago Canneto. Pin indicativo del parco. Attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": false,
+      "rubber_floor": false,
+      "parking": true,
+      "shade": false
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=45.5085,10.2526",
+    "last_verified": null
+  },
+  {
+    "id": 34,
+    "slug": "parco-della-trucca-bergamo",
+    "name": "Parco della Trucca",
+    "city": "Bergamo",
+    "city_slug": "bergamo",
+    "province": "BG",
+    "region": "Lombardia",
+    "region_slug": "lombardia",
+    "address": "Via Martin Luther King",
+    "latitude": 45.6836,
+    "longitude": 9.6346,
+    "description": "A Bergamo, vicino all’ospedale Papa Giovanni XXIII, i percorsi intorno ai laghetti della Trucca si prestano a una corsa leggera prima del calisthenics. Pin indicativo del parco. Attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele",
+      "panca-addominali"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": true,
+      "rubber_floor": false,
+      "parking": true,
+      "shade": false
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=45.6836,9.6346",
+    "last_verified": null
+  },
+  {
+    "id": 35,
+    "slug": "parco-enzo-ferrari-modena",
+    "name": "Parco Enzo Ferrari",
+    "city": "Modena",
+    "city_slug": "modena",
+    "province": "MO",
+    "region": "Emilia-Romagna",
+    "region_slug": "emilia-romagna",
+    "address": "Viale Italia",
+    "latitude": 44.6509,
+    "longitude": 10.9038,
+    "description": "A Modena ovest, entra da viale Italia e alterna brevi tratti di corsa sui vialetti del Parco Ferrari a serie di esercizi a corpo libero. Pin indicativo del parco. Attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele",
+      "spalliera"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": true,
+      "rubber_floor": false,
+      "parking": true,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=44.6509,10.9038",
+    "last_verified": null
+  },
+  {
+    "id": 36,
+    "slug": "parco-della-cittadella-parma",
+    "name": "Parco della Cittadella",
+    "city": "Parma",
+    "city_slug": "parma",
+    "province": "PR",
+    "region": "Emilia-Romagna",
+    "region_slug": "emilia-romagna",
+    "address": "Viale delle Rimembranze",
+    "latitude": 44.7923,
+    "longitude": 10.3336,
+    "description": "A Parma, il giro dei bastioni della Cittadella è un percorso comodo per riscaldarsi prima di una sessione di calisthenics. Pin indicativo del parco. Attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele",
+      "panca-addominali"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": true,
+      "rubber_floor": false,
+      "parking": false,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=44.7923,10.3336",
+    "last_verified": null
+  },
+  {
+    "id": 37,
+    "slug": "parco-2-giugno-bari",
+    "name": "Parco 2 Giugno",
+    "city": "Bari",
+    "city_slug": "bari",
+    "province": "BA",
+    "region": "Puglia",
+    "region_slug": "puglia",
+    "address": "Viale Einaudi",
+    "latitude": 41.1008,
+    "longitude": 16.8724,
+    "description": "Nel quartiere San Pasquale di Bari, il Parco 2 Giugno offre tratti ombreggiati per recuperare tra una serie a corpo libero e l’altra. Pin indicativo del parco. Attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele",
+      "spalliera"
+    ],
+    "features": {
+      "lighting": true,
+      "water_fountain": true,
+      "rubber_floor": false,
+      "parking": false,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.1008,16.8724",
+    "last_verified": null
+  },
+  {
+    "id": 38,
+    "slug": "parco-della-favorita-palermo",
+    "name": "Parco della Favorita – Case Rocca",
+    "city": "Palermo",
+    "city_slug": "palermo",
+    "province": "PA",
+    "region": "Sicilia",
+    "region_slug": "sicilia",
+    "address": "Viale Ercole",
+    "latitude": 38.1598,
+    "longitude": 13.3368,
+    "description": "Per allenarti nel verde a Palermo, raggiungi il percorso di Case Rocca nella Favorita e combina corsa e lavoro di forza. Pin indicativo del parco. Attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele",
+      "panca-addominali"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": false,
+      "rubber_floor": false,
+      "parking": true,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=38.1598,13.3368",
+    "last_verified": null
+  },
+  {
+    "id": 39,
+    "slug": "parco-gioeni-catania",
+    "name": "Parco Gioeni",
+    "city": "Catania",
+    "city_slug": "catania",
+    "province": "CT",
+    "region": "Sicilia",
+    "region_slug": "sicilia",
+    "address": "Via Angelo Musco",
+    "latitude": 37.5295,
+    "longitude": 15.0806,
+    "description": "A Catania, sopra la circonvallazione, i dislivelli del Parco Gioeni permettono di aggiungere brevi salite a un circuito di fitness all’aperto. Pin indicativo del parco. Attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": false,
+      "rubber_floor": false,
+      "parking": true,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=37.5295,15.0806",
+    "last_verified": null
+  },
+  {
+    "id": 40,
+    "slug": "parco-di-monte-claro-cagliari",
+    "name": "Parco di Monte Claro",
+    "city": "Cagliari",
+    "city_slug": "cagliari",
+    "province": "CA",
+    "region": "Sardegna",
+    "region_slug": "sardegna",
+    "address": "Via Diego Cadello",
+    "latitude": 39.2332,
+    "longitude": 9.1124,
+    "description": "A Cagliari, entra da via Cadello e sfrutta i viali in pendenza di Monte Claro per alternare camminata veloce e allenamento a corpo libero. Pin indicativo del parco. Attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele",
+      "spalliera"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": true,
+      "rubber_floor": false,
+      "parking": true,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=39.2332,9.1124",
+    "last_verified": null
   }
 ]
