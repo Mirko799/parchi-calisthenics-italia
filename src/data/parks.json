@@ -1635,5 +1635,416 @@
     "access": "gratuito",
     "google_maps_url": "https://www.google.com/maps/search/?api=1&query=43.835,11.073",
     "last_verified": null
+  },
+  {
+    "id": 56,
+    "slug": "parco-saumont-aosta",
+    "name": "Parco Saumont",
+    "city": "Aosta",
+    "city_slug": "aosta",
+    "province": "AO",
+    "region": "Valle d'Aosta",
+    "region_slug": "valle-d-aosta",
+    "address": "Regione Saumont",
+    "latitude": 45.7477,
+    "longitude": 7.3285,
+    "description": "Per allenarti all’aperto ad Aosta, segui i percorsi del Parco Saumont vicino al torrente Buthier e alterna camminata e serie a corpo libero. Posizione indicativa del parco. Attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": false,
+      "rubber_floor": false,
+      "parking": true,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=45.7477,7.3285",
+    "last_verified": null
+  },
+  {
+    "id": 57,
+    "slug": "parco-dei-pini-campobasso",
+    "name": "Parco dei Pini",
+    "city": "Campobasso",
+    "city_slug": "campobasso",
+    "province": "CB",
+    "region": "Molise",
+    "region_slug": "molise",
+    "address": "Via Scardocchia",
+    "latitude": 41.5497,
+    "longitude": 14.6666,
+    "description": "A Campobasso, la zona verde di via Scardocchia offre tratti ombreggiati per un circuito a corpo libero nelle giornate più calde. Posizione indicativa del parco. Attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": false,
+      "rubber_floor": false,
+      "parking": false,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.5497,14.6666",
+    "last_verified": null
+  },
+  {
+    "id": 58,
+    "slug": "parco-di-montereale-potenza",
+    "name": "Parco di Montereale",
+    "city": "Potenza",
+    "city_slug": "potenza",
+    "province": "PZ",
+    "region": "Basilicata",
+    "region_slug": "basilicata",
+    "address": "Viale Dante",
+    "latitude": 40.6373,
+    "longitude": 15.7965,
+    "description": "A Potenza, raggiungi il Parco di Montereale da viale Dante e sfrutta la salita per riscaldarti prima degli esercizi di forza. Posizione indicativa del parco. Attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele",
+      "panca-addominali"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": false,
+      "rubber_floor": false,
+      "parking": false,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=40.6373,15.7965",
+    "last_verified": null
+  },
+  {
+    "id": 59,
+    "slug": "parco-giovanni-paolo-ii-boschetto-matera",
+    "name": "Parco Giovanni Paolo II – Boschetto",
+    "city": "Matera",
+    "city_slug": "matera",
+    "province": "MT",
+    "region": "Basilicata",
+    "region_slug": "basilicata",
+    "address": "Via Lucana",
+    "latitude": 40.6633,
+    "longitude": 16.6063,
+    "description": "A Matera, il Boschetto di via Lucana è una tappa centrale per una breve sessione di fitness all’aperto tra i viali alberati. Posizione indicativa del parco. Attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele"
+    ],
+    "features": {
+      "lighting": true,
+      "water_fountain": false,
+      "rubber_floor": false,
+      "parking": false,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=40.6633,16.6063",
+    "last_verified": null
+  },
+  {
+    "id": 60,
+    "slug": "parco-della-biodiversit-mediterranea-catanzaro",
+    "name": "Parco della Biodiversità Mediterranea",
+    "city": "Catanzaro",
+    "city_slug": "catanzaro",
+    "province": "CZ",
+    "region": "Calabria",
+    "region_slug": "calabria",
+    "address": "Via Vinicio Cortese",
+    "latitude": 38.9205,
+    "longitude": 16.5843,
+    "description": "A Catanzaro, entra da via Vinicio Cortese e abbina il calisthenics a una camminata lungo i percorsi del Parco della Biodiversità. Posizione indicativa del parco. Attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele",
+      "spalliera"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": true,
+      "rubber_floor": false,
+      "parking": true,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=38.9205,16.5843",
+    "last_verified": null
+  },
+  {
+    "id": 61,
+    "slug": "parco-lineare-sud-tempietto-reggio-calabria",
+    "name": "Parco Lineare Sud – Tempietto",
+    "city": "Reggio Calabria",
+    "city_slug": "reggio-calabria",
+    "province": "RC",
+    "region": "Calabria",
+    "region_slug": "calabria",
+    "address": "Lungomare Paolo Latella",
+    "latitude": 38.1023,
+    "longitude": 15.633,
+    "description": "A Reggio Calabria, il tratto costiero del Tempietto permette di combinare corsa sul lungomare e allenamento a corpo libero con vista sullo Stretto. Posizione indicativa del parco. Attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele"
+    ],
+    "features": {
+      "lighting": true,
+      "water_fountain": false,
+      "rubber_floor": false,
+      "parking": false,
+      "shade": false
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=38.1023,15.633",
+    "last_verified": null
+  },
+  {
+    "id": 62,
+    "slug": "parco-del-mercatello-salerno",
+    "name": "Parco del Mercatello",
+    "city": "Salerno",
+    "city_slug": "salerno",
+    "province": "SA",
+    "region": "Campania",
+    "region_slug": "campania",
+    "address": "Via Giovanni Paolo II",
+    "latitude": 40.6568,
+    "longitude": 14.8037,
+    "description": "A Salerno est, usa i vialetti del Parco del Mercatello per riscaldarti a passo veloce prima di un circuito di calisthenics. Posizione indicativa del parco. Attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele",
+      "panca-addominali"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": true,
+      "rubber_floor": false,
+      "parking": true,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=40.6568,14.8037",
+    "last_verified": null
+  },
+  {
+    "id": 63,
+    "slug": "parco-di-belloluogo-lecce",
+    "name": "Parco di Belloluogo",
+    "city": "Lecce",
+    "city_slug": "lecce",
+    "province": "LE",
+    "region": "Puglia",
+    "region_slug": "puglia",
+    "address": "Via Vecchia Surbo",
+    "latitude": 40.3617,
+    "longitude": 18.1648,
+    "description": "A Lecce, raggiungi il Parco di Belloluogo dalla zona di Porta Napoli per alternare esercizi a corpo libero e corsa nei pressi della torre medievale. Posizione indicativa del parco. Attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": false,
+      "rubber_floor": false,
+      "parking": true,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=40.3617,18.1648",
+    "last_verified": null
+  },
+  {
+    "id": 64,
+    "slug": "parco-cimino-taranto",
+    "name": "Parco Cimino",
+    "city": "Taranto",
+    "city_slug": "taranto",
+    "province": "TA",
+    "region": "Puglia",
+    "region_slug": "puglia",
+    "address": "Via per San Giorgio Ionico",
+    "latitude": 40.4664,
+    "longitude": 17.2945,
+    "description": "A Taranto, i sentieri della pineta di Parco Cimino offrono tratti riparati dal sole per il recupero tra le serie di esercizi a corpo libero. Posizione indicativa del parco. Attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele",
+      "spalliera"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": false,
+      "rubber_floor": false,
+      "parking": true,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=40.4664,17.2945",
+    "last_verified": null
+  },
+  {
+    "id": 65,
+    "slug": "parco-san-felice-foggia",
+    "name": "Parco San Felice",
+    "city": "Foggia",
+    "city_slug": "foggia",
+    "province": "FG",
+    "region": "Puglia",
+    "region_slug": "puglia",
+    "address": "Viale Candelaro",
+    "latitude": 41.4675,
+    "longitude": 15.5293,
+    "description": "Nel quartiere Candelaro di Foggia, il Parco San Felice è comodo per inserire un circuito di fitness all’aperto nella passeggiata quotidiana. Posizione indicativa del parco. Attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele"
+    ],
+    "features": {
+      "lighting": true,
+      "water_fountain": false,
+      "rubber_floor": false,
+      "parking": true,
+      "shade": false
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.4675,15.5293",
+    "last_verified": null
+  },
+  {
+    "id": 66,
+    "slug": "parco-aldo-moro-messina",
+    "name": "Parco Aldo Moro",
+    "city": "Messina",
+    "city_slug": "messina",
+    "province": "ME",
+    "region": "Sicilia",
+    "region_slug": "sicilia",
+    "address": "Viale Regina Margherita",
+    "latitude": 38.2036,
+    "longitude": 15.5498,
+    "description": "A Messina, sfrutta i dislivelli del Parco Aldo Moro per abbinare brevi salite a una sessione a corpo libero sopra il centro città. Posizione indicativa del parco. Attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": false,
+      "rubber_floor": false,
+      "parking": false,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=38.2036,15.5498",
+    "last_verified": null
+  },
+  {
+    "id": 67,
+    "slug": "parco-robinson-siracusa",
+    "name": "Parco Robinson",
+    "city": "Siracusa",
+    "city_slug": "siracusa",
+    "province": "SR",
+    "region": "Sicilia",
+    "region_slug": "sicilia",
+    "address": "Via Servi di Maria",
+    "latitude": 37.0913,
+    "longitude": 15.281,
+    "description": "Nella zona alta di Siracusa, il Parco Robinson di Bosco Minniti offre spazi verdi per esercizi di mobilità e allenamento a corpo libero. Posizione indicativa del parco. Attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele",
+      "panca-addominali"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": false,
+      "rubber_floor": false,
+      "parking": true,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=37.0913,15.281",
+    "last_verified": null
+  },
+  {
+    "id": 68,
+    "slug": "parco-di-monserrato-sassari",
+    "name": "Parco di Monserrato",
+    "city": "Sassari",
+    "city_slug": "sassari",
+    "province": "SS",
+    "region": "Sardegna",
+    "region_slug": "sardegna",
+    "address": "Via Budapest",
+    "latitude": 40.7113,
+    "longitude": 8.5446,
+    "description": "A Sassari, entra nel Parco di Monserrato dal lato di via Budapest e percorri i viali alberati per riscaldarti prima degli esercizi a corpo libero. Posizione indicativa del parco. Attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": false,
+      "rubber_floor": false,
+      "parking": true,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=40.7113,8.5446",
+    "last_verified": null
+  },
+  {
+    "id": 69,
+    "slug": "parco-falcone-e-borsellino-latina",
+    "name": "Parco Falcone e Borsellino",
+    "city": "Latina",
+    "city_slug": "latina",
+    "province": "LT",
+    "region": "Lazio",
+    "region_slug": "lazio",
+    "address": "Viale XXI Aprile",
+    "latitude": 41.4648,
+    "longitude": 12.907,
+    "description": "A Latina, il parco comunale vicino a piazza della Libertà è una tappa centrale per alternare camminata veloce e calisthenics all’ombra degli alberi. Posizione indicativa del parco. Attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele"
+    ],
+    "features": {
+      "lighting": true,
+      "water_fountain": true,
+      "rubber_floor": false,
+      "parking": false,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.4648,12.907",
+    "last_verified": null
   }
 ]
