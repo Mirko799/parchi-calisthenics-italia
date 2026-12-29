@@ -2,9 +2,9 @@
 import Layout from "./Layout.astro";
 import WorkoutGuideBanner from "./WorkoutGuideBanner.astro";
 import { guideUrl } from "../guide";
-const { title, seoTitle, description, topic, invitation } = Astro.props.frontmatter;
+const { title, seoTitle, description, topic, invitation, exactTitle, keywords } = Astro.props.frontmatter;
 ---
-<Layout title={seoTitle} description={description} schema={{"@type":"Article", headline:title, description}}>
+<Layout title={seoTitle} exactTitle={exactTitle} description={description} schema={{"@type":"Article", headline:title, description, keywords}}>
   <article>
     <div class="dark py-12">
       <div class="wrap max-w-3xl">

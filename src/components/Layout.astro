@@ -5,7 +5,7 @@ import Menu from "@lucide/astro/icons/menu";
 import "@fontsource-variable/manrope";
 import "@fontsource/barlow-condensed/800.css";
 import "../style.css";
-const { title, description, schema } = Astro.props;
+const { title, description, schema, exactTitle = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
@@ -14,7 +14,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <title>{title} | ParchiCalisthenics</title>
+    <title>{exactTitle ? title : title + " | ParchiCalisthenics"}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {schema && (
