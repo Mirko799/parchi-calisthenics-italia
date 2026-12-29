@@ -454,5 +454,358 @@
     "access": "gratuito",
     "google_maps_url": "https://www.google.com/maps/search/?api=1&query=40.8,14.18",
     "last_verified": null
+  },
+  {
+    "id": 16,
+    "slug": "parco-di-trenno-milano",
+    "name": "Parco di Trenno",
+    "city": "Milano",
+    "city_slug": "milano",
+    "province": "MI",
+    "region": "Lombardia",
+    "region_slug": "lombardia",
+    "address": "Via Cascina Bellaria",
+    "latitude": 45.4898,
+    "longitude": 9.1086,
+    "description": "Nel Parco di Trenno, a ovest di Milano, puoi abbinare una corsa sui lunghi viali a un circuito a corpo libero vicino a San Siro. Posizione indicativa del parco, attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele",
+      "panca-addominali"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": true,
+      "rubber_floor": false,
+      "parking": false,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=45.4898,9.1086",
+    "last_verified": null
+  },
+  {
+    "id": 17,
+    "slug": "parco-forlanini-milano",
+    "name": "Parco Forlanini",
+    "city": "Milano",
+    "city_slug": "milano",
+    "province": "MI",
+    "region": "Lombardia",
+    "region_slug": "lombardia",
+    "address": "Via Salesina",
+    "latitude": 45.467,
+    "longitude": 9.2676,
+    "description": "Per allenarti all’aperto a Milano Est, entra da via Salesina e usa i percorsi tra i prati del Forlanini per il riscaldamento. Posizione indicativa del parco, attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": false,
+      "rubber_floor": false,
+      "parking": true,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=45.467,9.2676",
+    "last_verified": null
+  },
+  {
+    "id": 18,
+    "slug": "villa-doria-pamphilj-roma",
+    "name": "Villa Doria Pamphilj",
+    "city": "Roma",
+    "city_slug": "roma",
+    "province": "RM",
+    "region": "Lazio",
+    "region_slug": "lazio",
+    "address": "Via di San Pancrazio",
+    "latitude": 41.8846,
+    "longitude": 12.4505,
+    "description": "A Monteverde, il lato di Villa Pamphilj verso Porta San Pancrazio offre viali alberati per alternare camminata veloce e calisthenics a Roma. Posizione indicativa del parco, attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele",
+      "spalliera"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": true,
+      "rubber_floor": false,
+      "parking": false,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.8846,12.4505",
+    "last_verified": null
+  },
+  {
+    "id": 19,
+    "slug": "parco-della-caffarella-roma",
+    "name": "Parco della Caffarella",
+    "city": "Roma",
+    "city_slug": "roma",
+    "province": "RM",
+    "region": "Lazio",
+    "region_slug": "lazio",
+    "address": "Largo Pietro Tacchi Venturi",
+    "latitude": 41.8697,
+    "longitude": 12.5168,
+    "description": "L’accesso alla Caffarella da largo Tacchi Venturi è comodo per chi arriva dalla metro Colli Albani e vuole allenarsi nel verde di Roma sud. Posizione indicativa del parco, attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": true,
+      "rubber_floor": false,
+      "parking": false,
+      "shade": false
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.8697,12.5168",
+    "last_verified": null
+  },
+  {
+    "id": 20,
+    "slug": "parco-della-pellerina-torino",
+    "name": "Parco della Pellerina",
+    "city": "Torino",
+    "city_slug": "torino",
+    "province": "TO",
+    "region": "Piemonte",
+    "region_slug": "piemonte",
+    "address": "Corso Appio Claudio",
+    "latitude": 45.0862,
+    "longitude": 7.6362,
+    "description": "Alla Pellerina, nella zona ovest di Torino, i sentieri lungo la Dora Riparia permettono di alternare corsa e serie a corpo libero. Posizione indicativa del parco, attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele",
+      "spalliera"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": true,
+      "rubber_floor": false,
+      "parking": false,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=45.0862,7.6362",
+    "last_verified": null
+  },
+  {
+    "id": 21,
+    "slug": "parco-della-colletta-torino",
+    "name": "Parco della Colletta",
+    "city": "Torino",
+    "city_slug": "torino",
+    "province": "TO",
+    "region": "Piemonte",
+    "region_slug": "piemonte",
+    "address": "Via Giulio Carcano",
+    "latitude": 45.0849,
+    "longitude": 7.7208,
+    "description": "Per una sessione di calisthenics a Torino nord, raggiungi la Colletta da via Carcano e completa l’allenamento sui percorsi lungo il Po. Posizione indicativa del parco, attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": false,
+      "rubber_floor": false,
+      "parking": true,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=45.0849,7.7208",
+    "last_verified": null
+  },
+  {
+    "id": 22,
+    "slug": "parco-della-lunetta-gamberini-bologna",
+    "name": "Parco della Lunetta Gamberini",
+    "city": "Bologna",
+    "city_slug": "bologna",
+    "province": "BO",
+    "region": "Emilia-Romagna",
+    "region_slug": "emilia-romagna",
+    "address": "Via degli Orti",
+    "latitude": 44.4799,
+    "longitude": 11.3773,
+    "description": "Nel quartiere Santo Stefano a Bologna, la Lunetta Gamberini è comoda per una breve sessione a corpo libero tra i campi sportivi e i prati. Posizione indicativa del parco, attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": true,
+      "rubber_floor": false,
+      "parking": false,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=44.4799,11.3773",
+    "last_verified": null
+  },
+  {
+    "id": 23,
+    "slug": "parco-di-villa-angeletti-bologna",
+    "name": "Parco di Villa Angeletti",
+    "city": "Bologna",
+    "city_slug": "bologna",
+    "province": "BO",
+    "region": "Emilia-Romagna",
+    "region_slug": "emilia-romagna",
+    "address": "Via de’ Carracci",
+    "latitude": 44.5121,
+    "longitude": 11.3324,
+    "description": "A Bologna, sul lato della Bolognina, puoi combinare gli esercizi di forza a Villa Angeletti con una corsa lungo il canale Navile. Posizione indicativa del parco, attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele",
+      "panca-addominali"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": false,
+      "rubber_floor": false,
+      "parking": false,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=44.5121,11.3324",
+    "last_verified": null
+  },
+  {
+    "id": 24,
+    "slug": "parco-di-san-donato-firenze",
+    "name": "Parco di San Donato",
+    "city": "Firenze",
+    "city_slug": "firenze",
+    "province": "FI",
+    "region": "Toscana",
+    "region_slug": "toscana",
+    "address": "Via Sandro Pertini",
+    "latitude": 43.7966,
+    "longitude": 11.2278,
+    "description": "A Novoli, vicino al polo universitario di Firenze, il Parco di San Donato è una tappa comoda per allenarsi a corpo libero tra una lezione e l’altra. Posizione indicativa del parco, attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele"
+    ],
+    "features": {
+      "lighting": true,
+      "water_fountain": false,
+      "rubber_floor": false,
+      "parking": false,
+      "shade": false
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=43.7966,11.2278",
+    "last_verified": null
+  },
+  {
+    "id": 25,
+    "slug": "parco-di-villa-vogel-firenze",
+    "name": "Parco di Villa Vogel",
+    "city": "Firenze",
+    "city_slug": "firenze",
+    "province": "FI",
+    "region": "Toscana",
+    "region_slug": "toscana",
+    "address": "Via delle Torri",
+    "latitude": 43.7783,
+    "longitude": 11.2025,
+    "description": "Nel quartiere Isolotto a Firenze, i percorsi alberati di Villa Vogel si prestano a un riscaldamento a passo sostenuto prima degli esercizi di forza. Posizione indicativa del parco, attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": true,
+      "rubber_floor": false,
+      "parking": false,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=43.7783,11.2025",
+    "last_verified": null
+  },
+  {
+    "id": 26,
+    "slug": "real-bosco-di-capodimonte-napoli",
+    "name": "Real Bosco di Capodimonte",
+    "city": "Napoli",
+    "city_slug": "napoli",
+    "province": "NA",
+    "region": "Campania",
+    "region_slug": "campania",
+    "address": "Via Miano, 2",
+    "latitude": 40.8677,
+    "longitude": 14.2497,
+    "description": "A Napoli, entra nel Bosco di Capodimonte da Porta Piccola per abbinare esercizi a corpo libero e camminata sui viali ombreggiati. Controlla gli orari dei cancelli. Posizione indicativa del parco, attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele",
+      "spalliera"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": false,
+      "rubber_floor": false,
+      "parking": false,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=40.8677,14.2497",
+    "last_verified": null
+  },
+  {
+    "id": 27,
+    "slug": "parco-fratelli-de-filippo-napoli",
+    "name": "Parco Fratelli De Filippo",
+    "city": "Napoli",
+    "city_slug": "napoli",
+    "province": "NA",
+    "region": "Campania",
+    "region_slug": "campania",
+    "address": "Via Mario Palermo",
+    "latitude": 40.8575,
+    "longitude": 14.3405,
+    "description": "A Ponticelli, nella zona orientale di Napoli, il Parco Fratelli De Filippo offre ampi spazi per alternare esercizi a corpo libero e brevi tratti di corsa. Posizione indicativa del parco, attrezzi e servizi da confermare.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": false,
+      "rubber_floor": false,
+      "parking": false,
+      "shade": true
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=40.8575,14.3405",
+    "last_verified": null
   }
 ]
