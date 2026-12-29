@@ -1,0 +1,92 @@
+---
+import Layout from "./Layout.astro";
+import Cards from "./Cards.astro";
+import Filters from "./Filters.astro";
+import ParkMap from "./Map.astro";
+import AdSlot from "./AdSlot.astro";
+import WorkoutGuideBanner from "./WorkoutGuideBanner.astro";
+import { parks, cities } from "../lib";
+const { slug, city = false } = Astro.props;
+const list = parks.filter((p) => (city ? p.city_slug : p.region_slug) === slug);
+const p = list[0];
+const where = city ? "a " + p.city : "in " + p.region;
+const title = "Parchi calisthenics " + where;
+const faq = [
+  [
+    "Dove allenarsi a corpo libero " + where + "?",
+    list.map((x) => x.name + " (" + x.address + ")").join(", ") + ".",
+  ],
+  [
+    "Quante aree sono gratuite " + where + "?",
+    "Le schede indicano " +
+      list.filter((x) => x.access === "gratuito").length +
+      " aree gratuite su " +
+      list.length +
+      ".",
+  ],
+  [
+    "Dove trovare una fontanella " + where + "?",
+    list
+      .filter((x) => x.features.water_fountain)
+      .map((x) => x.name)
+      .join(", ") || "Nessuna fontanella segnalata.",
+  ],
+];
+---
+
+<Layout
+  title={title + " – Mappa e attrezzi"}
+  description={
+    "Esplora le aree fitness " +
+    where +
+    ". Consulta " +
+    list.length +
+    " schede con indirizzi, attrezzi e servizi per il tuo allenamento all’aperto."
+  }
+  schema={
+    city
+      ? {
+          "@type": "FAQPage",
+          mainEntity: faq.map(([name, text]) => ({
+            "@type": "Question",
+            name,
+            acceptedAnswer: { "@type": "Answer", text },
+          })),
+        }
+      : null
+  }
+>
+  <div class="wrap pt-8">
+    <a href="/">Italia</a>
+    {city && <a href={"/regioni/" + p.region_slug + "/"}> / {p.region}</a>}
+    <h1>{title}</h1>
+    {city ? (
+      <Filters />
+    ) : (
+      <div class="flex gap-2 flex-wrap">
+        {cities
+          .filter(([s]) => list.some((x) => x.city_slug === s))
+          .map(([s, n]) => (
+            <a class="chip" href={"/citta/" + s + "/"}>
+              {n}
+            </a>
+          ))}
+      </div>
+    )}
+    <ParkMap parks={list} />
+    <Cards parks={list} />
+    <AdSlot />
+    {city && (
+      <section>
+        <h2>Domande frequenti</h2>
+        {faq.map(([q, a]) => (
+          <details class="mt-3">
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </section>
+    )}
+    <WorkoutGuideBanner />
+  </div>
+</Layout>

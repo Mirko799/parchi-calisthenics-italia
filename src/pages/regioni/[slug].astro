@@ -1,0 +1,9 @@
+---
+import Directory from "../../components/Directory.astro";
+import { regions } from "../../lib";
+export function getStaticPaths() {
+  return regions.map(([slug]) => ({ params: { slug } }));
+}
+---
+
+<Directory slug={Astro.params.slug} city={false} />

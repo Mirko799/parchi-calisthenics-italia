@@ -1,0 +1,115 @@
+---
+import Layout from "../components/Layout.astro";
+import ParkMap from "../components/Map.astro";
+import WorkoutGuideBanner from "../components/WorkoutGuideBanner.astro";
+import { parks, cities, regions } from "../lib";
+import Search from "@lucide/astro/icons/search";
+import MapPin from "@lucide/astro/icons/map-pin";
+import ArrowRight from "@lucide/astro/icons/arrow-right";
+---
+
+<Layout
+  title="Parchi calisthenics e aree fitness in Italia"
+  description="Cerca parchi calisthenics e aree fitness all’aperto in Italia. Esplora la mappa, confronta attrezzi e servizi e trova dove allenarti nella tua città."
+>
+  <div class="hero">
+    <div class="wrap">
+      <div class="flex items-center gap-3 uppercase text-xs font-extrabold tracking-[.16em] text-[#bcfa38]">
+        <i class="h-[3px] w-8 bg-current"></i>Calisthenics in Italia
+      </div>
+      <h1>
+        Trova il tuo
+        <br />
+        <span>parco calisthenics</span>
+      </h1>
+      <p class="text-lg text-white/90">
+        Scopri parchi e aree fitness all’aperto vicino a te.
+      </p>
+      <form class="search" role="search">
+        <MapPin class="ml-2 shrink-0" size={22} />
+        <input
+          aria-label="Città o regione"
+          placeholder="Cerca per città o regione..."
+          autocomplete="off"
+        />
+        <button class="btn">
+          <Search size={20} />
+          Cerca
+        </button>
+        <div
+          hidden
+          id="results"
+          class="absolute top-full mt-2 left-0 right-0 bg-white rounded-xl shadow-lg max-h-60 overflow-auto p-2 text-black"
+        >
+          {[...cities, ...regions].map(([slug, name], i) => (
+            <a
+              class="block p-2 hover:bg-lime-100"
+              href={
+                "/" +
+                (i < cities.length ? "citta" : "regioni") +
+                "/" +
+                slug +
+                "/"
+              }
+            >
+              {name}
+            </a>
+          ))}
+          <p hidden>Nessun risultato. Prova un’altra città o regione.</p>
+        </div>
+      </form>
+      <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm font-bold">
+        <span class="text-white/70">Più cercate</span>
+        {cities.slice(0, 4).map(([s, c]) => (
+          <a
+            class="hover:text-lime-300 underline underline-offset-4 decoration-white/50"
+            href={"/citta/" + s + "/"}
+          >
+            {c}
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <ParkMap parks={parks} home />
+    <section id="regioni">
+      <h2>Esplora per regione</h2>
+      <div class="flex flex-wrap gap-3 mt-5">
+        {regions.map(([s, r]) => (
+          <a class="chip" href={"/regioni/" + s + "/"}>
+            {r}
+            <ArrowRight size={16} />
+          </a>
+        ))}
+      </div>
+    </section>
+    <WorkoutGuideBanner />
+  </div>
+</Layout>
+<script>
+  const form = document.querySelector("form")!,
+    input = form.querySelector("input")!,
+    results = document.querySelector<HTMLElement>("#results")!;
+  function search() {
+    const term = input.value.trim().toLowerCase();
+    results.hidden = false;
+    for (const a of results.querySelectorAll("a"))
+      a.hidden = !a.textContent?.toLowerCase().includes(term);
+    const first = results.querySelector<HTMLAnchorElement>("a:not([hidden])");
+    results.querySelector("p")!.hidden = !!first;
+    return first;
+  }
+  input.oninput = search;
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    const link = search();
+    if (input.value.trim()) link?.click();
+  };
+  document.addEventListener("click", (e) => {
+    if (!form.contains(e.target as Node)) results.hidden = true;
+  });
+  form.onkeydown = (e) => {
+    if (e.key === "Escape") results.hidden = true;
+  };
+</script>

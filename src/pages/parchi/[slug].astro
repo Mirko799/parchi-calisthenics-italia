@@ -1,0 +1,105 @@
+---
+import Layout from "../../components/Layout.astro";
+import Cards from "../../components/Cards.astro";
+import ParkMap from "../../components/Map.astro";
+import AdSlot from "../../components/AdSlot.astro";
+import WorkoutGuideBanner from "../../components/WorkoutGuideBanner.astro";
+import { parks, available, labels, type Park } from "../../lib";
+export function getStaticPaths() {
+  return parks.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const rad = Math.PI / 180;
+const distance = (q: Park) =>
+  Math.sin(((q.latitude - p.latitude) * rad) / 2) ** 2 +
+  Math.cos(q.latitude * rad) *
+    Math.cos(p.latitude * rad) *
+    Math.sin(((q.longitude - p.longitude) * rad) / 2) ** 2;
+const near = parks
+  .filter((q) => q.id !== p.id)
+  .sort((a, b) => distance(a) - distance(b))
+  .slice(0, 3);
+---
+
+<Layout
+  title={p.name + " a " + p.city + " – Calisthenics"}
+  description={
+    p.name +
+    ", " +
+    p.city +
+    ". " +
+    p.description +
+    " Scopri attrezzi, servizi e mappa."
+  }
+  schema={{
+    "@type": "SportsActivityLocation",
+    name: p.name,
+    description: p.description,
+    hasMap: p.google_maps_url,
+    isAccessibleForFree: p.access === "gratuito",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: p.address,
+      addressLocality: p.city,
+      addressRegion: p.region,
+      addressCountry: "IT",
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: p.latitude,
+      longitude: p.longitude,
+    },
+  }}
+>
+  <div class="wrap pt-8">
+    <a href={"/regioni/" + p.region_slug + "/"}>{p.region}</a> /{" "}
+    <a href={"/citta/" + p.city_slug + "/"}>{p.city}</a>
+    <h1>
+      {p.name} · {p.city}
+    </h1>
+    <p>{p.description}</p>
+    <p class="font-bold my-4">
+      {p.address}, {p.city} ({p.province}) · Accesso {p.access} · Condizioni ★{" "}
+      {p.condition_rating}/5
+    </p>
+    <p class="text-sm mb-5">
+      {p.last_verified
+        ? "Ultima verifica " + p.last_verified
+        : "Scheda di esempio con dati e coordinate da verificare."}
+    </p>
+    <a class="btn" href={p.google_maps_url} target="_blank" rel="noopener">
+      Apri su Google Maps ↗
+    </a>
+    <div class="grid md:grid-cols-2 gap-6">
+      <ParkMap parks={[p]} />
+      <section>
+        <h2>Attrezzi e servizi</h2>
+        <table class="w-full mt-3">
+          {Object.entries(labels).map(([k, v]) => (
+            <tr>
+              <th scope="row">{v}</th>
+              <td>{available(p).includes(k) ? "✅ Sì" : "❌ No"}</td>
+            </tr>
+          ))}
+        </table>
+      </section>
+    </div>
+    <a class="chip mt-5" href={"/segnala/?parco=" + p.slug}>
+      Segnala un errore
+    </a>
+    <AdSlot />
+    <section class="panel">
+      <h2>Consigli per l’allenamento</h2>
+      <p class="mt-3">
+        Scalda spalle e polsi. Prova due giri di 5 trazioni assistite con i
+        piedi a terra, 8 piegamenti inclinati alle parallele e 10 squat.
+        Recupera 90 secondi tra i giri.
+      </p>
+    </section>
+    <section>
+      <h2>Altri parchi vicini</h2>
+      <Cards parks={near} />
+    </section>
+    <WorkoutGuideBanner />
+  </div>
+</Layout>

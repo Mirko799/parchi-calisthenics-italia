@@ -1,0 +1,78 @@
+---
+import Plus from "@lucide/astro/icons/plus";
+import Menu from "@lucide/astro/icons/menu";
+import "@fontsource-variable/manrope";
+import "@fontsource/barlow-condensed/800.css";
+import "../style.css";
+const { title, description, schema } = Astro.props;
+---
+
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title} | ParchiCalisthenics</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    {schema && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify({
+          "@context": "https://schema.org",
+          ...schema,
+        }).replaceAll("<", "\\u003c")}
+      />
+    )}
+  </head>
+  <body>
+    <header>
+      <div class="wrap flex items-center justify-between gap-3 h-18">
+        <a href="/" class="flex items-center gap-2">
+          <svg
+            width="35"
+            height="38"
+            viewBox="0 0 36 40"
+            fill="none"
+            stroke="#bcfa38"
+            stroke-width="3.5"
+            stroke-linejoin="round"
+          >
+            <path d="M3 16a15 15 0 0 1 30 0Q33 24 18 38Q3 24 3 16Z" />
+            <path d="M8 13h20M12 10v12M24 10v12" />
+          </svg>
+          <strong class="display text-[26px]">
+            Parchi<span>Calisthenics</span>
+          </strong>
+        </a>
+        <nav id="links" class="hidden md:flex gap-8">
+          <a href="/#mappa">Mappa</a>
+          <a href="/#regioni">Regioni</a>
+          <a href="/#guida">Guida PDF</a>
+        </nav>
+        <a href="/segnala/" class="btn ml-auto md:ml-0">
+          <Plus size={19} /> Segnala
+          <span class="hidden sm:inline"> un parco</span>
+        </a>
+        <button
+          aria-label="Menu"
+          aria-expanded="false"
+          class="md:hidden"
+          onclick="this.setAttribute('aria-expanded',String(document.querySelector('nav').classList.toggle('open')))"
+        >
+          <Menu />
+        </button>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="mt-14 py-9">
+      <div class="wrap flex flex-wrap justify-between gap-3">
+        <a href="/">ParchiCalisthenics Italia</a>
+        <small>Dati di esempio · Posizioni e dotazioni da verificare</small>
+        <a href="/segnala/">Segnala un parco</a>
+      </div>
+    </footer>
+  </body>
+</html>

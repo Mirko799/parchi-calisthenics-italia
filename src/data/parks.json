@@ -1,0 +1,458 @@
+[
+  {
+    "id": 1,
+    "slug": "parco-sempione-milano",
+    "name": "Parco Sempione",
+    "city": "Milano",
+    "city_slug": "milano",
+    "province": "MI",
+    "region": "Lombardia",
+    "region_slug": "lombardia",
+    "address": "Viale Elvezia",
+    "latitude": 45.473,
+    "longitude": 9.174,
+    "description": "Vicino all’Arco della Pace, un circuito per alternare corsa e trazioni.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": true,
+      "rubber_floor": true,
+      "parking": false,
+      "shade": true
+    },
+    "condition_rating": 5,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=45.473,9.174",
+    "last_verified": null
+  },
+  {
+    "id": 2,
+    "slug": "parco-lambro-milano",
+    "name": "Parco Lambro",
+    "city": "Milano",
+    "city_slug": "milano",
+    "province": "MI",
+    "region": "Lombardia",
+    "region_slug": "lombardia",
+    "address": "Via Feltre",
+    "latitude": 45.493,
+    "longitude": 9.248,
+    "description": "Spazio tra i prati lungo il Lambro per allenamenti in gruppo.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele",
+      "spalliera"
+    ],
+    "features": {
+      "lighting": true,
+      "water_fountain": true,
+      "rubber_floor": false,
+      "parking": true,
+      "shade": true
+    },
+    "condition_rating": 4,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=45.493,9.248",
+    "last_verified": null
+  },
+  {
+    "id": 3,
+    "slug": "villa-ada-roma",
+    "name": "Villa Ada",
+    "city": "Roma",
+    "city_slug": "roma",
+    "province": "RM",
+    "region": "Lazio",
+    "region_slug": "lazio",
+    "address": "Via di Ponte Salario",
+    "latitude": 41.939,
+    "longitude": 12.505,
+    "description": "Una tappa nel verde per lavorare su presa e mobilità.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele",
+      "spalliera",
+      "panca-addominali"
+    ],
+    "features": {
+      "lighting": true,
+      "water_fountain": false,
+      "rubber_floor": true,
+      "parking": true,
+      "shade": false
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.939,12.505",
+    "last_verified": null
+  },
+  {
+    "id": 4,
+    "slug": "parco-degli-acquedotti-roma",
+    "name": "Parco degli Acquedotti",
+    "city": "Roma",
+    "city_slug": "roma",
+    "province": "RM",
+    "region": "Lazio",
+    "region_slug": "lazio",
+    "address": "Via Lemonia",
+    "latitude": 41.85,
+    "longitude": 12.558,
+    "description": "Allenamento con vista sugli acquedotti tra sentieri e prati aperti.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele",
+      "spalliera",
+      "panca-addominali",
+      "anelli"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": true,
+      "rubber_floor": true,
+      "parking": false,
+      "shade": true
+    },
+    "condition_rating": 5,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.85,12.558",
+    "last_verified": null
+  },
+  {
+    "id": 5,
+    "slug": "parco-del-valentino-torino",
+    "name": "Parco del Valentino",
+    "city": "Torino",
+    "city_slug": "torino",
+    "province": "TO",
+    "region": "Piemonte",
+    "region_slug": "piemonte",
+    "address": "Corso Massimo d’Azeglio",
+    "latitude": 45.053,
+    "longitude": 7.686,
+    "description": "Circuito sul lato del Po per combinare corsa e forza.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele"
+    ],
+    "features": {
+      "lighting": true,
+      "water_fountain": true,
+      "rubber_floor": false,
+      "parking": true,
+      "shade": true
+    },
+    "condition_rating": 4,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=45.053,7.686",
+    "last_verified": null
+  },
+  {
+    "id": 6,
+    "slug": "parco-ruffini-torino",
+    "name": "Parco Ruffini",
+    "city": "Torino",
+    "city_slug": "torino",
+    "province": "TO",
+    "region": "Piemonte",
+    "region_slug": "piemonte",
+    "address": "Viale Leonardo Bistolfi",
+    "latitude": 45.061,
+    "longitude": 7.632,
+    "description": "Area sportiva vicino allo stadio per lavorare sulla spinta.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele",
+      "spalliera"
+    ],
+    "features": {
+      "lighting": true,
+      "water_fountain": false,
+      "rubber_floor": true,
+      "parking": true,
+      "shade": false
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=45.061,7.632",
+    "last_verified": null
+  },
+  {
+    "id": 7,
+    "slug": "giardini-margherita-bologna",
+    "name": "Giardini Margherita",
+    "city": "Bologna",
+    "city_slug": "bologna",
+    "province": "BO",
+    "region": "Emilia-Romagna",
+    "region_slug": "emilia-romagna",
+    "address": "Viale Gozzadini",
+    "latitude": 44.484,
+    "longitude": 11.355,
+    "description": "Una pausa attiva appena fuori dai viali del centro.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele",
+      "spalliera",
+      "panca-addominali"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": true,
+      "rubber_floor": true,
+      "parking": false,
+      "shade": true
+    },
+    "condition_rating": 5,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=44.484,11.355",
+    "last_verified": null
+  },
+  {
+    "id": 8,
+    "slug": "parco-della-montagnola-bologna",
+    "name": "Parco della Montagnola",
+    "city": "Bologna",
+    "city_slug": "bologna",
+    "province": "BO",
+    "region": "Emilia-Romagna",
+    "region_slug": "emilia-romagna",
+    "address": "Via Irnerio",
+    "latitude": 44.502,
+    "longitude": 11.347,
+    "description": "Una piccola area per sessioni brevi a piedi dalla stazione.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele",
+      "spalliera",
+      "panca-addominali",
+      "anelli"
+    ],
+    "features": {
+      "lighting": true,
+      "water_fountain": true,
+      "rubber_floor": false,
+      "parking": true,
+      "shade": true
+    },
+    "condition_rating": 4,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=44.502,11.347",
+    "last_verified": null
+  },
+  {
+    "id": 9,
+    "slug": "parco-sant-artemio-treviso",
+    "name": "Parco Sant’Artemio",
+    "city": "Treviso",
+    "city_slug": "treviso",
+    "province": "TV",
+    "region": "Veneto",
+    "region_slug": "veneto",
+    "address": "Via Cal di Breda",
+    "latitude": 45.693,
+    "longitude": 12.264,
+    "description": "Un punto di partenza per un circuito verso lo Storga.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele"
+    ],
+    "features": {
+      "lighting": true,
+      "water_fountain": false,
+      "rubber_floor": true,
+      "parking": true,
+      "shade": false
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=45.693,12.264",
+    "last_verified": null
+  },
+  {
+    "id": 10,
+    "slug": "parco-iris-padova",
+    "name": "Parco Iris",
+    "city": "Padova",
+    "city_slug": "padova",
+    "province": "PD",
+    "region": "Veneto",
+    "region_slug": "veneto",
+    "address": "Via Canestrini",
+    "latitude": 45.394,
+    "longitude": 11.901,
+    "description": "Spazio per esercizi di equilibrio nei pressi del laghetto.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele",
+      "spalliera"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": true,
+      "rubber_floor": true,
+      "parking": false,
+      "shade": true
+    },
+    "condition_rating": 5,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=45.394,11.901",
+    "last_verified": null
+  },
+  {
+    "id": 11,
+    "slug": "parco-europa-padova",
+    "name": "Parco Europa",
+    "city": "Padova",
+    "city_slug": "padova",
+    "province": "PD",
+    "region": "Veneto",
+    "region_slug": "veneto",
+    "address": "Via Venezia",
+    "latitude": 45.411,
+    "longitude": 11.898,
+    "description": "Una postazione per allenarsi dopo le lezioni nel quartiere universitario.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele",
+      "spalliera",
+      "panca-addominali"
+    ],
+    "features": {
+      "lighting": true,
+      "water_fountain": true,
+      "rubber_floor": false,
+      "parking": true,
+      "shade": true
+    },
+    "condition_rating": 4,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=45.411,11.898",
+    "last_verified": null
+  },
+  {
+    "id": 12,
+    "slug": "parco-delle-cascine-firenze",
+    "name": "Parco delle Cascine",
+    "city": "Firenze",
+    "city_slug": "firenze",
+    "province": "FI",
+    "region": "Toscana",
+    "region_slug": "toscana",
+    "address": "Viale degli Olmi",
+    "latitude": 43.785,
+    "longitude": 11.219,
+    "description": "Un circuito da abbinare a una camminata lungo l’Arno.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele",
+      "spalliera",
+      "panca-addominali",
+      "anelli"
+    ],
+    "features": {
+      "lighting": true,
+      "water_fountain": false,
+      "rubber_floor": true,
+      "parking": true,
+      "shade": false
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=43.785,11.219",
+    "last_verified": null
+  },
+  {
+    "id": 13,
+    "slug": "parco-dell-anconella-firenze",
+    "name": "Parco dell’Anconella",
+    "city": "Firenze",
+    "city_slug": "firenze",
+    "province": "FI",
+    "region": "Toscana",
+    "region_slug": "toscana",
+    "address": "Via di Villamagna",
+    "latitude": 43.762,
+    "longitude": 11.301,
+    "description": "Un prato ampio per la mobilità tra una serie e l’altra.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele"
+    ],
+    "features": {
+      "lighting": false,
+      "water_fountain": true,
+      "rubber_floor": true,
+      "parking": false,
+      "shade": true
+    },
+    "condition_rating": 5,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=43.762,11.301",
+    "last_verified": null
+  },
+  {
+    "id": 14,
+    "slug": "villa-comunale-napoli",
+    "name": "Villa Comunale",
+    "city": "Napoli",
+    "city_slug": "napoli",
+    "province": "NA",
+    "region": "Campania",
+    "region_slug": "campania",
+    "address": "Viale Anton Dohrn",
+    "latitude": 40.832,
+    "longitude": 14.234,
+    "description": "Una sosta per le trazioni lungo la passeggiata di Chiaia.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele",
+      "spalliera"
+    ],
+    "features": {
+      "lighting": true,
+      "water_fountain": true,
+      "rubber_floor": false,
+      "parking": true,
+      "shade": true
+    },
+    "condition_rating": 4,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=40.832,14.234",
+    "last_verified": null
+  },
+  {
+    "id": 15,
+    "slug": "parco-virgiliano-napoli",
+    "name": "Parco Virgiliano",
+    "city": "Napoli",
+    "city_slug": "napoli",
+    "province": "NA",
+    "region": "Campania",
+    "region_slug": "campania",
+    "address": "Viale Virgilio",
+    "latitude": 40.8,
+    "longitude": 14.18,
+    "description": "Circuito panoramico sulla collina di Posillipo.",
+    "equipment": [
+      "sbarre-trazioni",
+      "parallele",
+      "spalliera",
+      "panca-addominali"
+    ],
+    "features": {
+      "lighting": true,
+      "water_fountain": false,
+      "rubber_floor": true,
+      "parking": true,
+      "shade": false
+    },
+    "condition_rating": 3,
+    "access": "gratuito",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=40.8,14.18",
+    "last_verified": null
+  }
+]

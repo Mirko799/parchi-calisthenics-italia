@@ -1,0 +1,225 @@
+---
+import "leaflet/dist/leaflet.css";
+import Maximize from "@lucide/astro/icons/maximize";
+import MapIcon from "@lucide/astro/icons/map";
+import type { Park } from "../lib";
+interface Props {
+  parks: Park[];
+  home?: boolean;
+}
+const { parks, home } = Astro.props;
+---
+
+<section id="mappa">
+  <div class="flex items-center justify-between mb-5 gap-2">
+    <div class="flex gap-3 items-center">
+      <MapIcon class="hidden sm:block" size={31} />
+      <h2>{home ? "Esplora la mappa" : "Mappa"}</h2>
+      <b
+        id="count"
+        class="rounded-full bg-[#e6fbb9] text-xs px-3 py-1 whitespace-nowrap"
+      >
+        {parks.length} {parks.length === 1 ? "parco" : "parchi"}
+      </b>
+    </div>
+    <button id="expand" class="chip" aria-label="Espandi mappa">
+      <Maximize size={16} />
+      <span class="hidden sm:inline">Espandi mappa</span>
+    </button>
+  </div>
+  <div
+    class="relative isolate overflow-hidden rounded-2xl border border-black/10"
+    id="frame"
+  >
+    <div
+      id="map"
+      class={home ? "h-[490px]" : "h-[340px]"}
+      data-home={home}
+      data-points={JSON.stringify(
+        parks.map(({ slug, name, city, latitude, longitude }) => ({
+          slug,
+          name,
+          city,
+          latitude,
+          longitude,
+        })),
+      )}
+    ></div>
+    <button id="closeMap" class="chip absolute top-3 right-3 z-[1001]">
+      Chiudi
+    </button>
+  </div>
+</section>
+<style is:global>
+  #map {
+    background: #abd8ef;
+  }
+  #frame:not(.full) #closeMap {
+    display: none;
+  }
+  #frame.full {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    border-radius: 0;
+  }
+  .full #map {
+    height: 100dvh;
+  }
+  .pin {
+    background: #151a16;
+    border: 2px solid white;
+    box-shadow: 0 2px 6px #0005;
+    border-radius: 50% 50% 50% 0;
+    transform: scale(.85) rotate(-45deg);
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+  }
+  .pin b {
+    color: #bcfa38;
+    transform: rotate(45deg);
+    font-size: 15px;
+  }
+  #map .leaflet-popup-content a {
+    display: block;
+    color: #385810;
+    padding: 5px 0;
+    font-weight: bold;
+  }
+  #map .leaflet-tooltip {
+    background: #fffe;
+    border: 0;
+    font-weight: 700;
+    box-shadow: none;
+    padding: 1px 5px;
+  }
+</style>
+<script>
+  import L from "leaflet";
+  const el = document.querySelector<HTMLElement>("#map")!;
+  type Point = {
+    slug: string;
+    name: string;
+    city: string;
+    latitude: number;
+    longitude: number;
+  };
+  const points: Point[] = JSON.parse(el.dataset.points!);
+  const map = L.map(el, {
+    scrollWheelZoom: false,
+    zoomControl: false,
+    zoomSnap: 0.25,
+    minZoom: 4,
+    maxZoom: 19,
+  });
+  L.control
+    .zoom({ zoomInTitle: "Ingrandisci", zoomOutTitle: "Riduci" })
+    .addTo(map);
+  L.imageOverlay(
+    "/base.svg",
+    [
+      [30, -10],
+      [55, 35],
+    ],
+    { attribution: "Natural Earth" },
+  ).addTo(map);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution:
+      '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    maxZoom: 19,
+  }).addTo(map);
+  const markers = L.layerGroup().addTo(map);
+  let active = points;
+  function draw() {
+    markers.clearLayers();
+    const groups = new Map<string, Point[]>();
+    for (const p of active) {
+      const point = map.latLngToLayerPoint([p.latitude, p.longitude]);
+      const nearby = [...groups].find(
+        ([, group]) =>
+          point.distanceTo(
+            map.latLngToLayerPoint([group[0].latitude, group[0].longitude]),
+          ) < 23,
+      );
+      const k = nearby?.[0] ?? p.slug;
+      groups.set(k, [...(groups.get(k) || []), p]);
+    }
+    for (const list of groups.values()) {
+      const p = list[0];
+      const title = [...new Set(list.map((item) => item.city))].join(" · ");
+      const icon = L.divIcon({
+        className: "",
+        iconSize: [32, 36],
+        iconAnchor: [16, 35],
+        html:
+          '<div class="pin"><b>' +
+          (list.length > 1 ? list.length : "●") +
+          "</b></div>",
+      });
+      const marker = L.marker([p.latitude, p.longitude], {
+        icon,
+        title: list.length > 1 ? title : p.name,
+      }).addTo(markers);
+      const box = document.createElement("div");
+      box.textContent = title;
+      for (const park of list) {
+        const link = document.createElement("a");
+        link.href = "/parchi/" + park.slug + "/";
+        link.textContent = park.name + " →";
+        box.append(link);
+      }
+      marker.bindPopup(box, { offset: [0, -28] });
+      if (map.getZoom() < 9) {
+        const top = p.city === "Milano";
+        const left = ["Torino", "Firenze", "Roma"].includes(p.city);
+        marker.bindTooltip(title, {
+          permanent: true,
+          direction: top ? "top" : left ? "left" : "right",
+          offset: top ? [0, -34] : [left ? -11 : 11, -15],
+        });
+      }
+    }
+  }
+  function fit() {
+    if (!active.length) return;
+    const bounds = L.latLngBounds(
+      active.map((p) => L.latLng(p.latitude, p.longitude)),
+    );
+    if (el.hasAttribute("data-home"))
+      bounds.extend([36.6, 18.5]).extend([47, 6.7]);
+    map.fitBounds(bounds, {
+      padding: [32, 45],
+      maxZoom: active.length === 1 ? 16 : 14,
+      animate: false,
+    });
+  }
+  map.on("zoomend", draw);
+  fit();
+  draw();
+  document.addEventListener("filterparks", (e) => {
+    active = points.filter((p) => (e as CustomEvent).detail.includes(p.slug));
+    map.closePopup();
+    fit();
+    draw();
+  });
+  const frame = document.querySelector("#frame")!;
+  function expand(open: boolean) {
+    frame.classList.toggle("full", open);
+    document.body.style.overflow = open ? "hidden" : "";
+    map.scrollWheelZoom[open ? "enable" : "disable"]();
+    map.invalidateSize();
+    fit();
+    draw();
+  }
+  document
+    .querySelector("#expand")!
+    .addEventListener("click", () => expand(true));
+  document
+    .querySelector("#closeMap")!
+    .addEventListener("click", () => expand(false));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && frame.classList.contains("full")) expand(false);
+  });
+</script>

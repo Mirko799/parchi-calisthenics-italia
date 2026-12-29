@@ -1,0 +1,38 @@
+---
+import { available, labels, type Park } from "../lib";
+import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
+import MapPin from "@lucide/astro/icons/map-pin";
+interface Props {
+  parks: Park[];
+}
+---
+
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mt-5">
+  {Astro.props.parks.map((p) => (
+    <a
+      href={"/parchi/" + p.slug + "/"}
+      class="panel hover:border-lime-500"
+      data-slug={p.slug}
+      data-features={available(p).join(" ")}
+    >
+      <div class="flex justify-between font-bold text-sm items-center">
+        <span class="flex items-center gap-1">
+          <MapPin size={16} />
+          {p.city}
+        </span>
+        <ArrowUpRight />
+      </div>
+      <h3 class="my-2">{p.name}</h3>
+      <p class="text-sm">
+        {p.address} · {p.access} · ★ {p.condition_rating}/5
+      </p>
+      <div class="flex flex-wrap gap-2 mt-4">
+        {p.equipment.map((k) => (
+          <span class="rounded-md bg-lime-100 p-2 text-xs font-bold">
+            {labels[k]}
+          </span>
+        ))}
+      </div>
+    </a>
+  ))}
+</div>
