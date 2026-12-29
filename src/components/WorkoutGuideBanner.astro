@@ -1,4 +1,5 @@
 ---
+import { guideUrl } from "../guide";
 import Download from "@lucide/astro/icons/download";
 ---
 
@@ -7,12 +8,12 @@ import Download from "@lucide/astro/icons/download";
   class="dark rounded-2xl p-8 flex flex-wrap items-center justify-between gap-6"
 >
   <div>
-    <h2>Non sai che scheda seguire alle sbarre?</h2>
+    <h2>Allenati a corpo libero dopo i 40</h2>
     <p class="mt-2">
-      Scarica il programma progressivo a corpo libero · 4 settimane
+      Scopri i manuali progressivi di Più Forte Dopo i 40 con Mirko.
     </p>
   </div>
-  <a class="btn" href="/programma.pdf" download>
+  <a class="btn" href={guideUrl} target="_blank" rel="noopener noreferrer">
     <Download size={18} /> Scarica la guida PDF
   </a>
 </section>

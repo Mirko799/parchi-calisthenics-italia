@@ -1,4 +1,5 @@
 ---
+import { guideUrl } from "../guide";
 import Plus from "@lucide/astro/icons/plus";
 import Menu from "@lucide/astro/icons/menu";
 import "@fontsource-variable/manrope";
@@ -48,7 +49,7 @@ const { title, description, schema } = Astro.props;
         <nav id="links" class="hidden md:flex gap-8">
           <a href="/#mappa">Mappa</a>
           <a href="/#regioni">Regioni</a>
-          <a href="/#guida">Guida PDF</a>
+          <a href={guideUrl} target="_blank" rel="noopener noreferrer">Guida PDF</a>
         </nav>
         <a href="/segnala/" class="btn ml-auto md:ml-0">
           <Plus size={19} /> Segnala
@@ -70,7 +71,7 @@ const { title, description, schema } = Astro.props;
     <footer class="mt-14 py-9">
       <div class="wrap flex flex-wrap justify-between gap-3">
         <a href="/">ParchiCalisthenics Italia</a>
-        <small>Dati di esempio · Posizioni e dotazioni da verificare</small>
+        <small>Posizioni e dotazioni segnalate dalla community · <a href="/segnala/" class="underline">Segnala un aggiornamento</a></small>
         <a href="/segnala/">Segnala un parco</a>
       </div>
     </footer>
