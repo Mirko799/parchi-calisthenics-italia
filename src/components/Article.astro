@@ -16,7 +16,7 @@ const { title, seoTitle, description, topic, invitation } = Astro.props.frontmat
     <div class="wrap max-w-3xl">
       <div class="reading pt-6">
         <slot />
-        <p>{invitation} <a href={guideUrl} target="_blank" rel="noopener noreferrer">Più Forte Dopo i 40 con Mirko</a>.</p>
+        {invitation && <p>{invitation} <a href={guideUrl} target="_blank" rel="noopener noreferrer">Più Forte Dopo i 40 con Mirko</a>.</p>}
       </div>
     </div>
   </article>
@@ -24,8 +24,10 @@ const { title, seoTitle, description, topic, invitation } = Astro.props.frontmat
 </Layout>
 <style>
   .reading { font-size: clamp(1rem, 2vw, 1.125rem); }
-  .reading :global(p), .reading :global(ul) { line-height: 1.8; margin: 1em 0; }
+  .reading :global(p), .reading :global(ul), .reading :global(ol) { line-height: 1.8; margin: 1em 0; }
   .reading :global(ul) { list-style: disc; padding-left: 1.4em; }
+  .reading :global(ol) { list-style: decimal; padding-left: 1.6em; }
+  .reading :global(hr) { border-color: #e0e5e0; margin-top: 2em; }
   .reading :global(li) { margin: .45em 0; }
   .reading :global(li::marker) { color: #638617; }
   .reading :global(h2) { border-left: 5px solid var(--accent); padding-left: .4em; margin-top: 1.3em; }
