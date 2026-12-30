@@ -1,5 +1,6 @@
 ---
 import "leaflet/dist/leaflet.css";
+import Locate from "@lucide/astro/icons/locate-fixed";
 import Maximize from "@lucide/astro/icons/maximize";
 import MapIcon from "@lucide/astro/icons/map";
 import type { Park } from "../lib";
@@ -31,6 +32,21 @@ const { parks, home } = Astro.props;
     class="relative isolate overflow-hidden rounded-2xl border border-black/10"
     id="frame"
   >
+    <div id="nearPanel" class="p-3 bg-white">
+      <button type="button" class="btn w-full sm:w-auto" id="locate">
+        <Locate size={18} /> Trova il parco più vicino a me
+      </button>
+      <button
+        type="button"
+        id="resetLocation"
+        hidden
+        class="underline p-2 text-sm"
+      >
+        Ripristina mappa
+      </button>
+      <p role="status" id="locationStatus" class="text-sm"></p>
+      <ol id="closest" class="text-sm"></ol>
+    </div>
     <div
       id="map"
       class={home ? "h-[490px]" : "h-[340px]"}
@@ -64,14 +80,86 @@ const { parks, home } = Astro.props;
     border-radius: 0;
   }
   .full #map {
+    min-height: 0;
+    flex: 1;
+  }
+  #frame.full {
+    display: flex;
+    flex-direction: column;
     height: 100dvh;
+  }
+  .full #nearPanel {
+    max-height: 37dvh;
+    overflow: auto;
+    padding-top: 60px;
+  }
+  #locate {
+    padding-inline: 5px;
+    font-size: 13px;
+  }
+  @media (min-width: 640px) {
+    #locate {
+      padding-inline: 16px;
+      font-size: 14px;
+    }
+  }
+  #locate:disabled {
+    opacity: 0.65;
+  }
+  #locationStatus:not(:empty) {
+    margin-top: 8px;
+  }
+  #closest a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 0;
+    border-top: 1px solid #ddd;
+  }
+  #closest strong {
+    white-space: nowrap;
+  }
+  #closest a:hover {
+    text-decoration: underline;
+  }
+  #map .leaflet-popup-content {
+    margin: 20px 14px 14px;
+    font-family: "Manrope Variable", sans-serif;
+  }
+  #map .park-links {
+    max-height: min(218px, 44dvh);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  #map .park-links > a {
+    display: block;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 8px 0;
+    color: #274206;
+  }
+  #map .routes {
+    margin-bottom: 8px;
+  }
+  #map .routes a:not(:first-child) {
+    font-size: 13px;
+  }
+  #map .routes + a {
+    border-top: 1px solid #ddd;
+  }
+  #map .leaflet-popup-close-button {
+    font-size: 22px;
+  }
+  #map .leaflet-popup-content-wrapper {
+    padding: 1px;
   }
   .pin {
     background: #151a16;
     border: 2px solid white;
     box-shadow: 0 2px 6px #0005;
     border-radius: 50% 50% 50% 0;
-    transform: scale(.85) rotate(-45deg);
+    transform: scale(0.85) rotate(-45deg);
     width: 32px;
     height: 32px;
     display: grid;
@@ -81,12 +169,6 @@ const { parks, home } = Astro.props;
     color: #bcfa38;
     transform: rotate(45deg);
     font-size: 15px;
-  }
-  #map .leaflet-popup-content a {
-    display: block;
-    color: #385810;
-    padding: 5px 0;
-    font-weight: bold;
   }
   #map .leaflet-tooltip {
     background: #fffe;
@@ -98,6 +180,7 @@ const { parks, home } = Astro.props;
 </style>
 <script>
   import L from "leaflet";
+  import { directions, hasCoordinates } from "../directions";
   const el = document.querySelector<HTMLElement>("#map")!;
   type Point = {
     slug: string;
@@ -106,7 +189,7 @@ const { parks, home } = Astro.props;
     latitude: number;
     longitude: number;
   };
-  const points: Point[] = JSON.parse(el.dataset.points!);
+  const points: Point[] = JSON.parse(el.dataset.points!).filter(hasCoordinates);
   const map = L.map(el, {
     scrollWheelZoom: false,
     zoomControl: false,
@@ -134,10 +217,14 @@ const { parks, home } = Astro.props;
   }).addTo(map);
   const markers = L.layerGroup().addTo(map);
   let active = points;
+  let nearest: Point[] | null = null;
   function draw() {
+    const visible = nearest ?? active;
+    document.querySelector("#count")!.textContent =
+      visible.length + (visible.length === 1 ? " parco" : " parchi");
     markers.clearLayers();
     const groups = new Map<string, Point[]>();
-    for (const p of active) {
+    for (const p of visible) {
       const point = map.latLngToLayerPoint([p.latitude, p.longitude]);
       const nearby = [...groups].find(
         ([, group]) =>
@@ -165,14 +252,33 @@ const { parks, home } = Astro.props;
         title: list.length > 1 ? title : p.name,
       }).addTo(markers);
       const box = document.createElement("div");
-      box.textContent = title;
+      box.className = "park-links";
+      L.DomEvent.disableScrollPropagation(box);
       for (const park of list) {
         const link = document.createElement("a");
         link.href = "/parchi/" + park.slug + "/";
-        link.textContent = park.name + " →";
-        box.append(link);
+        link.textContent = park.name + " · " + park.city + " →";
+        const routes = document.createElement("div");
+        routes.className = "routes";
+        routes.setAttribute("role", "group");
+        routes.setAttribute("aria-label", "Indicazioni per " + park.name);
+        for (const { label, href } of directions(park)) {
+          const button = document.createElement("a");
+          button.href = href;
+          button.textContent = label;
+          button.target = "_blank";
+          button.rel = "noopener noreferrer";
+          routes.append(button);
+        }
+        box.append(link, routes);
       }
-      marker.bindPopup(box, { offset: [0, -28] });
+      const width = Math.min(280, el.clientWidth - 50);
+      marker.bindPopup(box, {
+        offset: [0, -28],
+        minWidth: width,
+        maxWidth: width,
+        autoPanPadding: [5, 5],
+      });
       if (map.getZoom() < 9) {
         const top = p.city === "Milano";
         const left = ["Torino", "Firenze", "Roma"].includes(p.city);
@@ -185,7 +291,32 @@ const { parks, home } = Astro.props;
     }
   }
   function fit() {
-    if (!active.length) return;
+    if (nearest && locationPoint) {
+      // Keep the user at the center, with space for all three markers.
+      const center = map.project(locationPoint, 0);
+      const bounds = L.latLngBounds([locationPoint]);
+      for (const p of nearest) {
+        const pos = L.latLng(p.latitude, p.longitude);
+        bounds
+          .extend(pos)
+          .extend(
+            map.unproject(
+              center.multiplyBy(2).subtract(map.project(pos, 0)),
+              0,
+            ),
+          );
+      }
+      map.setView(
+        locationPoint,
+        Math.min(16, map.getBoundsZoom(bounds, false, [64, 100])),
+        { animate: false },
+      );
+      return;
+    }
+    if (!active.length) {
+      if (!points.length) map.setView([42, 12], 5);
+      return;
+    }
     const bounds = L.latLngBounds(
       active.map((p) => L.latLng(p.latitude, p.longitude)),
     );
@@ -197,10 +328,126 @@ const { parks, home } = Astro.props;
       animate: false,
     });
   }
+  const locate = document.querySelector<HTMLButtonElement>("#locate")!;
+  const reset = document.querySelector<HTMLButtonElement>("#resetLocation")!;
+  const status = document.querySelector<HTMLElement>("#locationStatus")!;
+  const results = document.querySelector<HTMLOListElement>("#closest")!;
+  let locationPoint: L.LatLng | null = null;
+  let userMarker: L.CircleMarker | undefined;
+  let request = 0;
+  function clearLocation() {
+    request++;
+    locate.disabled = false;
+    reset.hidden = true;
+    results.replaceChildren();
+    status.textContent = "";
+    nearest = null;
+    locationPoint = null;
+    userMarker?.remove();
+    map.closePopup();
+  }
+  reset.onclick = () => {
+    clearLocation();
+    map.invalidateSize();
+    fit();
+    draw();
+  };
+  locate.onclick = () => {
+    if (!navigator.geolocation) {
+      status.textContent =
+        "Posizione non disponibile. Usa un browser compatibile e una connessione HTTPS.";
+      return;
+    }
+    const id = ++request;
+    locate.disabled = true;
+    status.textContent = "Ricerca della posizione…";
+    navigator.geolocation.getCurrentPosition(
+      async ({ coords }) => {
+        try {
+          const origin = L.latLng(coords.latitude, coords.longitude);
+          const filtered = !!document.querySelector(
+            "form input[type=checkbox]:checked",
+          );
+          const candidates =
+            filtered || el.hasAttribute("data-home")
+              ? active
+              : (await import("../data/parks.json")).default.filter(
+                  hasCoordinates,
+                );
+          if (id !== request) return;
+          const ranked = candidates
+            .map((park) => ({
+              park,
+              meters: origin.distanceTo([park.latitude, park.longitude]),
+            }))
+            .sort((a, b) => a.meters - b.meters)
+            .slice(0, 3);
+          if (!ranked.length) {
+            status.textContent =
+              "Nessun parco disponibile. Prova ad azzerare i filtri.";
+            return;
+          }
+          map.closePopup();
+          userMarker?.remove();
+          locationPoint = origin;
+          userMarker = L.circleMarker(origin, {
+            radius: 8,
+            color: "white",
+            weight: 3,
+            fillColor: "#1463e0",
+            fillOpacity: 1,
+          })
+            .bindTooltip("Sei qui")
+            .addTo(map);
+          nearest = ranked.map((item) => item.park);
+          results.replaceChildren();
+          for (const { park, meters } of ranked) {
+            const row = document.createElement("li");
+            const link = document.createElement("a");
+            link.href = "/parchi/" + park.slug + "/";
+            link.textContent = park.name + " · " + park.city;
+            const distance = document.createElement("strong");
+            distance.textContent =
+              meters < 1000
+                ? Math.round(meters) + " m"
+                : (meters / 1000).toLocaleString("it-IT", {
+                    maximumFractionDigits: 1,
+                  }) + " km";
+            link.append(distance);
+            row.append(link);
+            results.append(row);
+          }
+          status.textContent =
+            (filtered
+              ? "Parchi con i filtri selezionati"
+              : "Parchi più vicini in Italia") + " · Distanze in linea d’aria";
+          reset.hidden = false;
+          map.invalidateSize();
+          fit();
+          draw();
+        } catch {
+          if (id === request)
+            status.textContent = "Impossibile caricare i parchi. Riprova.";
+        } finally {
+          if (id === request) locate.disabled = false;
+        }
+      },
+      (error) => {
+        if (id !== request) return;
+        locate.disabled = false;
+        status.textContent =
+          error.code === 1
+            ? "Posizione negata. Consenti l’accesso nelle impostazioni del browser e riprova."
+            : "Posizione non disponibile. Controlla il GPS e riprova.";
+      },
+      { timeout: 10000, maximumAge: 60000, enableHighAccuracy: true },
+    );
+  };
   map.on("zoomend", draw);
   fit();
   draw();
   document.addEventListener("filterparks", (e) => {
+    clearLocation();
     active = points.filter((p) => (e as CustomEvent).detail.includes(p.slug));
     map.closePopup();
     fit();

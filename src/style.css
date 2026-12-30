@@ -217,3 +217,36 @@ th {
     gap: 4px;
   }
 }
+
+.routes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  max-width: 24rem;
+}
+.routes a, #map .routes a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  border: 1px solid #d5ded6;
+  border-radius: 9px;
+  background: white;
+  color: var(--ink);
+  text-decoration: none;
+  font: 750 14px "Manrope Variable", sans-serif;
+}
+.routes a:first-child, #map .routes a:first-child {
+  grid-column: 1 / -1;
+  background: var(--accent);
+  border-color: transparent;
+  font-size: 16px;
+  min-height: 46px;
+}
+.routes a:first-child::after {
+  content: "↗";
+  margin-left: 6px;
+}
+.routes a:hover, #map .routes a:hover {
+  background: #e6fbb9;
+}

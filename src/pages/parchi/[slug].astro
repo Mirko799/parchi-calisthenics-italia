@@ -1,4 +1,5 @@
 ---
+import { directions, hasCoordinates } from "../../directions";
 import Layout from "../../components/Layout.astro";
 import Cards from "../../components/Cards.astro";
 import ParkMap from "../../components/Map.astro";
@@ -9,6 +10,7 @@ export function getStaticPaths() {
   return parks.map((p) => ({ params: { slug: p.slug }, props: { p } }));
 }
 const { p } = Astro.props;
+const routes = directions(p);
 const rad = Math.PI / 180;
 const distance = (q: Park) =>
   Math.sin(((q.latitude - p.latitude) * rad) / 2) ** 2 +
@@ -16,7 +18,7 @@ const distance = (q: Park) =>
     Math.cos(p.latitude * rad) *
     Math.sin(((q.longitude - p.longitude) * rad) / 2) ** 2;
 const near = parks
-  .filter((q) => q.id !== p.id)
+  .filter((q) => q.id !== p.id && hasCoordinates(q))
   .sort((a, b) => distance(a) - distance(b))
   .slice(0, 3);
 ---
@@ -67,7 +69,21 @@ const near = parks
         ? "Ultima verifica " + p.last_verified
         : "Scheda di esempio con dati e coordinate da verificare."}
     </p>
-    <a class="btn" href={p.google_maps_url} target="_blank" rel="noopener">
+    {routes.length > 0 && (
+      <div class="routes" role="group" aria-label="Indicazioni su Google Maps">
+        {routes.map(({ href, label }) => (
+          <a href={href} target="_blank" rel="noopener noreferrer">
+            {label}
+          </a>
+        ))}
+      </div>
+    )}
+    <a
+      class="inline-block mt-3 underline text-sm"
+      href={p.google_maps_url}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
       Apri su Google Maps ↗
     </a>
     <div class="grid md:grid-cols-2 gap-6">
