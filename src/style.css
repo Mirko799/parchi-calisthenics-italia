@@ -87,7 +87,7 @@ summary {
       #0c110f96 46%,
       transparent 73%
     ),
-    url(/hero.webp) right 18% / 77% auto no-repeat,
+    url(/hero.webp) right 14% / max(80%, 960px) auto no-repeat,
     #101513;
   color: white;
   padding: clamp(52px, 5vw, 80px) 0;
@@ -106,8 +106,8 @@ summary {
   padding: 7px;
   gap: 12px;
   color: #666;
-  width: min(100%, 575px);
-  margin: 30px 0 20px;
+  width: min(100%, 520px);
+  margin: 24px 0 16px;
   position: relative;
   z-index: 5;
 }
@@ -120,7 +120,9 @@ summary {
   box-shadow: 0 0 0 3px #bcfa38;
 }
 .search .btn {
-  padding: 15px 25px;
+  padding: 12px 20px;
+  background: var(--ink);
+  color: white;
   font-size: 16px;
 }
 section {
@@ -174,9 +176,11 @@ th {
     top: 72px;
     left: 0;
     right: 0;
-    justify-content: center;
+    flex-direction: column;
+    gap: 0;
     background: var(--ink);
-    padding: 20px;
+    padding: 0 5% 16px;
+    box-shadow: 0 12px 18px #0002;
     z-index: 9;
   }
   header .display {
@@ -190,10 +194,10 @@ th {
     max-width: 23px;
   }
   .hero h1 {
-    font-size: 9.35vw;
+    font-size: min(11.25vw, 68px);
   }
   .hero {
-    padding: 60px 0 40px;
+    padding: 44px 0 32px;
   }
   .search {
     gap: 6px;
@@ -224,7 +228,8 @@ th {
   gap: 6px;
   max-width: 24rem;
 }
-.routes a, #map .routes a {
+.routes a,
+#map .routes a {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -234,9 +239,12 @@ th {
   background: white;
   color: var(--ink);
   text-decoration: none;
-  font: 750 14px "Manrope Variable", sans-serif;
+  font:
+    750 14px "Manrope Variable",
+    sans-serif;
 }
-.routes a:first-child, #map .routes a:first-child {
+.routes a:first-child,
+#map .routes a:first-child {
   grid-column: 1 / -1;
   background: var(--accent);
   border-color: transparent;
@@ -244,9 +252,325 @@ th {
   min-height: 46px;
 }
 .routes a:first-child::after {
-  content: "↗";
+  content: "";
+  width: 11px;
+  height: 11px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  background: linear-gradient(135deg, transparent 43%, currentColor 43% 57%, transparent 57%);
   margin-left: 6px;
 }
-.routes a:hover, #map .routes a:hover {
+.routes a:hover,
+#map .routes a:hover {
   background: #e6fbb9;
+}
+
+header {
+  border-bottom: 1px solid #ffffff1f;
+}
+header button,
+header .btn,
+nav a,
+.chip,
+#results a,
+.filter-bar button {
+  min-height: 44px;
+}
+header button {
+  min-width: 44px;
+}
+nav a {
+  display: flex;
+  align-items: center;
+}
+#menuToggle svg {
+  margin: auto;
+}
+#menuToggle[aria-expanded="true"] {
+  color: var(--accent);
+}
+a:focus-visible,
+button:focus-visible,
+.chip:has(:focus-visible) {
+  outline: 3px solid #609709;
+  outline-offset: 3px;
+}
+.hero .wrap > p {
+  max-width: 470px;
+  line-height: 1.55;
+  text-wrap: balance;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+.hero-actions .btn {
+  min-height: 50px;
+  font-size: 15px;
+  gap: 9px;
+}
+.hero-actions .nearby {
+  background: #0b100eba;
+  color: white;
+  border: 1px solid #fffa;
+}
+.hero-actions .nearby:hover {
+  background: #253326;
+  border-color: var(--accent);
+}
+.hero-actions .nearby svg {
+  color: var(--accent);
+}
+.search input {
+  font-size: 16px;
+  color: #242d28;
+}
+.search input::placeholder {
+  color: #57635f;
+}
+.search .btn:hover {
+  color: var(--accent);
+}
+.community {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+  border-top: 1px solid #ffffff30;
+  padding-top: 22px;
+}
+.community p {
+  max-width: 680px;
+  color: #ccd4cd;
+  font-weight: 500;
+}
+.community a {
+  color: var(--accent);
+}
+.park-card:not([hidden]),
+.park-info,
+.guide-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.panel:is(.park-card, .guide-card, .park-info),
+.filter-bar {
+  border-radius: 20px;
+  background: white;
+  border: 1px solid #dfe5df;
+  padding: clamp(18px, 2vw, 28px);
+  box-shadow:
+    0 5px 18px #152b1d0a,
+    0 1px 3px #152b1d09;
+}
+.park-card h3 {
+  font-size: 23px;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+.park-card p {
+  margin-top: -10px;
+}
+.park-card p,
+.guide-card p {
+  color: #49574f;
+}
+.guide-card h2 {
+  font-size: clamp(27px, 2.4vw, 34px);
+  line-height: 1.08;
+}
+.card-bottom {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid #e6ebe7;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 800;
+  font-size: 14px;
+}
+.card-icon {
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  border-radius: 50%;
+  background: #f0f4ef;
+}
+.topic {
+  font-size: 13px;
+  font-weight: 800;
+  background: var(--accent);
+  border-radius: 30px;
+  padding: 6px 12px;
+}
+@media (hover: hover) {
+  a.panel:hover {
+    box-shadow: 0 9px 28px #152b1d16;
+    border-color: #93b861;
+  }
+  a.panel:hover .card-icon {
+    background: var(--accent);
+  }
+}
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.park-info .badges {
+  margin-top: 16px;
+}
+.badges span {
+  font-size: 13px;
+  font-weight: 750;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #ebfacd;
+  color: #314907;
+  border-radius: 8px;
+  padding: 6px 9px;
+}
+.badges .light {
+  color: #744400;
+  background: #fff0c4;
+}
+.badges .water {
+  color: #10496c;
+  background: #dff3ff;
+}
+.filter-bar {
+  padding-block: 12px 20px;
+}
+.filter-bar button {
+  font-size: 14px;
+  font-weight: 700;
+}
+.filter-bar legend {
+  font-weight: 800;
+  font-size: 13px;
+  color: #49574f;
+  padding: 10px 0;
+}
+.filter-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.filter-options label {
+  min-height: 48px;
+  gap: 9px;
+  padding: 10px 12px;
+  white-space: normal;
+}
+.filter-options input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.filter-options label:has(:checked) {
+  background: var(--accent);
+  border-color: #578800;
+}
+#empty:not([hidden]) {
+  margin-top: 16px;
+}
+#mappa {
+  scroll-margin-top: 12px;
+}
+#mappa #locate {
+  min-height: 46px;
+}
+#mappa .leaflet-control-zoom a {
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+}
+@media (min-width: 768px) {
+  .park-info {
+    display: grid;
+    grid-template-columns: 1fr minmax(270px, 34%);
+    gap: 32px;
+    align-items: center;
+  }
+  .park-info p:last-child {
+    margin-bottom: 0;
+  }
+}
+@media (max-width: 767px) {
+  nav a {
+    min-height: 50px;
+    border-top: 1px solid #ffffff20;
+    font-size: 16px;
+  }
+  header .wrap {
+    width: 94%;
+  }
+  header .btn {
+    font-size: 13px;
+  }
+  .hero .wrap > p {
+    font-size: 16px;
+  }
+  .hero {
+    background-image:
+      linear-gradient(0deg, #0b100e 3%, #0b100edb 39%, #0b100e33 90%),
+      linear-gradient(90deg, #0b100ec9, transparent), url(/hero.webp);
+    background-position:
+      center,
+      center,
+      62% top;
+    background-size:
+      cover,
+      cover,
+      auto 85%;
+    background-repeat: no-repeat;
+  }
+  .hero-actions {
+    gap: 9px;
+  }
+  .hero-actions .btn {
+    flex: 1;
+  }
+  .filter-bar {
+    padding-inline: 12px;
+  }
+  .filter-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .filter-options label {
+    justify-content: flex-start;
+    font-size: 13px;
+    padding: 8px;
+    line-height: 1.25;
+    gap: 6px;
+  }
+  .filter-options label:last-child {
+    grid-column: 1/-1;
+  }
+  .filter-options label:has([value="rubber_floor"]) {
+    grid-column: 1/-1;
+  }
+  .filter-options label:has([value="shade"]) {
+    grid-column: auto;
+  }
+}
+@media (max-width: 480px) {
+  .hero h1 {
+    text-shadow: 0 2px 12px #0006;
+    font-size: 11vw;
+  }
+  .hero-actions {
+    flex-direction: column;
+  }
+  .hero .wrap > p {
+    text-wrap: pretty;
+  }
 }

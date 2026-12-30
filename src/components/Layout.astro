@@ -52,22 +52,45 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
           <a href="/#mappa">Mappa</a>
           <a href="/#regioni">Regioni</a>
           <a href="/guide/">Guide</a>
-          <a href={guideUrl} target="_blank" rel="noopener noreferrer">Guida PDF</a>
+          <a href={guideUrl} target="_blank" rel="noopener noreferrer">
+            Guida PDF
+          </a>
         </nav>
         <a href="/segnala/" class="btn ml-auto md:ml-0">
           <Plus size={19} /> Segnala
           <span class="hidden sm:inline"> un parco</span>
         </a>
         <button
+          id="menuToggle"
+          aria-controls="links"
           aria-label="Menu"
           aria-expanded="false"
           class="md:hidden"
-          onclick="this.setAttribute('aria-expanded',String(document.querySelector('nav').classList.toggle('open')))"
         >
           <Menu />
         </button>
       </div>
     </header>
+    <script>
+      const menu = document.getElementById("links")!;
+      const toggle = document.getElementById("menuToggle")!;
+      function showMenu(open: boolean) {
+        menu.classList.toggle("open", open);
+        toggle.setAttribute("aria-expanded", String(open));
+      }
+      document.addEventListener("click", (event) => {
+        showMenu(
+          toggle.contains(event.target as Node) &&
+            !menu.classList.contains("open"),
+        );
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && menu.classList.contains("open")) {
+          showMenu(false);
+          toggle.focus();
+        }
+      });
+    </script>
     <main>
       <slot />
     </main>
@@ -75,8 +98,18 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
       <div class="wrap flex flex-wrap justify-between gap-3">
         <a href="/">ParchiCalisthenics Italia</a>
         <a href="/guide/">Guide</a>
-        <small>Posizioni e dotazioni segnalate dalla community · <a href="/segnala/" class="underline">Segnala un aggiornamento</a></small>
+
         <a href="/segnala/">Segnala un parco</a>
+      </div>
+      <div class="wrap community">
+        <p>
+          Coordinate e attrezzi possono essere indicativi. Conosci un nuovo
+          parco o hai trovato un pin fuori posto? Aiuta la community a tenere
+          aggiornata la mappa.
+        </p>
+        <a href="/segnala/" class="underline underline-offset-4">
+          Segnala un aggiornamento
+        </a>
       </div>
     </footer>
   </body>

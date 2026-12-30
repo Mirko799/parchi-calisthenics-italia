@@ -3,26 +3,45 @@ import Layout from "../../components/Layout.astro";
 import ArrowRight from "@lucide/astro/icons/arrow-right";
 import type { MarkdownInstance } from "astro";
 
-type Guide = MarkdownInstance<{ order: number; topic: string; title: string; description: string }>;
-const guides = Object.values(import.meta.glob<Guide>("./*.md", { eager: true }))
-  .sort((a, b) => a.frontmatter.order - b.frontmatter.order);
+type Guide = MarkdownInstance<{
+  order: number;
+  topic: string;
+  title: string;
+  description: string;
+}>;
+const guides = Object.values(
+  import.meta.glob<Guide>("./*.md", { eager: true }),
+).sort((a, b) => a.frontmatter.order - b.frontmatter.order);
 ---
-<Layout title="Guide al calisthenics al parco" description="Scopri come iniziare il calisthenics dopo i 40 anni, seguire una scheda di quattro settimane alle sbarre e scegliere cosa portare al parco.">
+
+<Layout
+  title="Guide al calisthenics al parco"
+  description="Scopri come iniziare il calisthenics dopo i 40 anni, seguire una scheda di quattro settimane alle sbarre e scegliere cosa portare al parco."
+>
   <div class="dark py-14">
     <div class="wrap">
-      <a href="/" class="text-sm font-bold">← Home</a>
-      <h1>Guide al <span>calisthenics</span></h1>
+      <a href="/" class="text-sm font-bold">
+        ← Home
+      </a>
+      <h1>
+        Guide al <span>calisthenics</span>
+      </h1>
       <p>Dal primo riscaldamento alle sbarre, un passo alla volta.</p>
     </div>
   </div>
   <div class="wrap">
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 pt-10">
-      {guides.map(({url, frontmatter: g}) => (
-        <a class="panel flex flex-col items-start gap-5 hover:border-lime-500" href={url + "/"}>
-          <span class="rounded-full bg-[#bcfa38] px-3 py-1 text-sm font-bold">{g.topic}</span>
+      {guides.map(({ url, frontmatter: g }) => (
+        <a
+          class="panel guide-card flex flex-col items-start gap-4"
+          href={url + "/"}
+        >
+          <span class="topic">{g.topic}</span>
           <h2 class="text-[32px]">{g.title}</h2>
           <p>{g.description}</p>
-          <strong class="mt-auto flex items-center gap-2">Leggi la guida <ArrowRight size={18}/></strong>
+          <strong class="card-bottom">
+            Leggi la guida <ArrowRight class="card-icon" />
+          </strong>
         </a>
       ))}
     </div>

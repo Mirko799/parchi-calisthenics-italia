@@ -1,5 +1,6 @@
 ---
 import { directions, hasCoordinates } from "../../directions";
+import Badges from "../../components/Badges.astro";
 import Layout from "../../components/Layout.astro";
 import Cards from "../../components/Cards.astro";
 import ParkMap from "../../components/Map.astro";
@@ -59,33 +60,44 @@ const near = parks
     <h1>
       {p.name} · {p.city}
     </h1>
-    <p>{p.description}</p>
-    <p class="font-bold my-4">
-      {p.address}, {p.city} ({p.province}) · Accesso {p.access} · Condizioni ★{" "}
-      {p.condition_rating}/5
-    </p>
-    <p class="text-sm mb-5">
-      {p.last_verified
-        ? "Ultima verifica " + p.last_verified
-        : "Scheda di esempio con dati e coordinate da verificare."}
-    </p>
-    {routes.length > 0 && (
-      <div class="routes" role="group" aria-label="Indicazioni su Google Maps">
-        {routes.map(({ href, label }) => (
-          <a href={href} target="_blank" rel="noopener noreferrer">
-            {label}
-          </a>
-        ))}
+    <div class="panel park-info">
+      <div>
+        <p>{p.description}</p>
+        <Badges park={p} />
+        <p class="font-bold my-4">
+          {p.address}, {p.city} ({p.province}) · Accesso {p.access} · Condizioni
+          ★ {p.condition_rating}/5
+        </p>
+        <p class="text-sm mb-5">
+          {p.last_verified
+            ? "Ultima verifica " + p.last_verified
+            : "Scheda di esempio con dati e coordinate da verificare."}
+        </p>
       </div>
-    )}
-    <a
-      class="inline-block mt-3 underline text-sm"
-      href={p.google_maps_url}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Apri su Google Maps ↗
-    </a>
+      <div>
+        {routes.length > 0 && (
+          <div
+            class="routes"
+            role="group"
+            aria-label="Indicazioni su Google Maps"
+          >
+            {routes.map(({ href, label }) => (
+              <a href={href} target="_blank" rel="noopener noreferrer">
+                {label}
+              </a>
+            ))}
+          </div>
+        )}
+        <a
+          class="inline-block mt-3 underline text-sm"
+          href={p.google_maps_url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Apri su Google Maps ↗
+        </a>
+      </div>
+    </div>
     <div class="grid md:grid-cols-2 gap-6">
       <ParkMap parks={[p]} />
       <section>

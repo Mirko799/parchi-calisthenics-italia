@@ -1,17 +1,31 @@
 ---
-import { labels } from "../lib";
+import { labels, parks } from "../lib";
 ---
 
-<form class="flex flex-wrap gap-2 mt-6">
-  {Object.entries(labels).map(([key, label]) => (
-    <label class="chip cursor-pointer">
-      <input type="checkbox" class="accent-black" value={key} />
-      {label}
-    </label>
+<form class="filter-bar" aria-label="Filtra i parchi">
+  <div class="flex items-center justify-between">
+    <strong>
+      Filtri <span id="selectedFilters" aria-live="polite"></span>
+    </strong>
+    <button type="reset" class="underline px-2">
+      Azzera filtri
+    </button>
+  </div>
+  {["Attrezzi", "Servizi"].map((legend) => (
+    <fieldset>
+      <legend>{legend}</legend>
+      <div class="filter-options">
+        {Object.entries(labels)
+          .filter(([key]) => Object.hasOwn(parks[0].features, key) === (legend === "Servizi"))
+          .map(([key, label]) => (
+            <label class="chip cursor-pointer">
+              <input type="checkbox" class="accent-black" value={key} />
+              {label}
+            </label>
+          ))}
+      </div>
+    </fieldset>
   ))}
-  <button type="reset" class="underline px-2">
-    Azzera filtri
-  </button>
 </form>
 <p hidden id="empty">
   Nessun parco con tutti i requisiti selezionati.
@@ -23,6 +37,9 @@ import { labels } from "../lib";
       filters.querySelectorAll<HTMLInputElement>("input:checked"),
       (i) => i.value,
     );
+    document.querySelector("#selectedFilters")!.textContent = keys.length
+      ? "(" + keys.length + ")"
+      : "";
     const visible = [];
     for (const a of document.querySelectorAll<HTMLElement>("[data-slug]")) {
       a.hidden = !keys.every((k) => a.dataset.features!.split(" ").includes(k));

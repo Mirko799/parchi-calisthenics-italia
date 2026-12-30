@@ -1,0 +1,27 @@
+---
+import { labels, type Park } from "../lib";
+import Light from "@lucide/astro/icons/lightbulb";
+import Water from "@lucide/astro/icons/droplet";
+interface Props {
+  park: Park;
+}
+const { park } = Astro.props;
+---
+
+<div class="badges">
+  {park.equipment.map((key) => (
+    <span>{labels[key]}</span>
+  ))}
+  {park.features.lighting && (
+    <span class="light">
+      <Light size={15} />
+      {labels.lighting}
+    </span>
+  )}
+  {park.features.water_fountain && (
+    <span class="water">
+      <Water size={15} />
+      {labels.water_fountain}
+    </span>
+  )}
+</div>

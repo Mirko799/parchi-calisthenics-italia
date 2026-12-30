@@ -283,7 +283,7 @@ const { parks, home } = Astro.props;
         const top = p.city === "Milano";
         const left = ["Torino", "Firenze", "Roma"].includes(p.city);
         marker.bindTooltip(title, {
-          permanent: true,
+          permanent: groups.size <= 8 && title.length < 20,
           direction: top ? "top" : left ? "left" : "right",
           offset: top ? [0, -34] : [left ? -11 : 11, -15],
         });
@@ -352,6 +352,11 @@ const { parks, home } = Astro.props;
     fit();
     draw();
   };
+  document.querySelector("#heroLocate")?.addEventListener("click", () => {
+    document.getElementById("mappa")!.scrollIntoView();
+    locate.focus({preventScroll:true});
+    locate.click();
+  });
   locate.onclick = () => {
     if (!navigator.geolocation) {
       status.textContent =
