@@ -69,9 +69,17 @@ const near = parks
           ★ {p.condition_rating}/5
         </p>
         <p class="text-sm mb-5">
-          {p.last_verified
-            ? "Ultima verifica " + p.last_verified
-            : "Scheda di esempio con dati e coordinate da verificare."}
+          {p.last_verified ? (
+            <span class="text-slate-600">
+              Ultima verifica della scheda · {" "}
+              <time datetime={p.last_verified}>
+                {new Date(p.last_verified).toLocaleDateString("it-IT", {
+                  dateStyle: "long",
+                  timeZone: "UTC",
+                })}
+              </time>
+            </span>
+          ) : "Scheda di esempio con dati e coordinate da verificare."}
         </p>
       </div>
       <div>
