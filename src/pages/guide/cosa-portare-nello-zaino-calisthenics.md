@@ -18,19 +18,19 @@ Per scaldare le spalle, tieni una fascia leggera davanti al petto con le braccia
 
 Per le **trazioni assistite** serve un anello lungo. La fascia ti aiuta soprattutto in basso, dove è più tesa. Se riesci a partire ma fai fatica a finire la salita, prova anche le tirate agli anelli con i piedi in appoggio. Per i dip puoi usare una fascia tesa fra le parallele sotto le ginocchia. Prima di caricarla controlla che sia integra e che gli appoggi siano stabili.
 
-<!-- Affiliazione loop band: <a class="btn" href="#" rel="sponsored noopener noreferrer" target="_blank">Vedi le loop band</a> -->
+<a class="inline-block py-3" href="https://link.amazon/B0chS8O2u" target="_blank" rel="sponsored noopener noreferrer">Vedi il set di loop band su Amazon</a>
 
 ### Magnesite liquida per le mani sudate
 
 Asciuga prima la sbarra e i palmi. Se il regolamento del parco lo consente, distribuisci una piccola quantità di magnesite sulle mani e aspetta che si asciughi. Prova la presa tenendo i piedi a terra. **Se il metallo resta bagnato o scivoloso, evita le sospensioni.** A fine seduta rimuovi i residui dalla sbarra.
 
-<!-- Affiliazione magnesite: <a class="btn" href="#" rel="sponsored noopener noreferrer" target="_blank">Vedi la magnesite liquida</a> -->
+<a class="inline-block py-3" href="https://link.amazon/B0hrTwB7y" target="_blank" rel="sponsored noopener noreferrer">Vedi la magnesite liquida su Amazon</a>
 
 ### Paracalli o guantini per le serie lunghe
 
 Quando accumuli molte ripetizioni, la pelle alla base delle dita può pizzicarsi a ogni cambio di presa. I paracalli coprono proprio quella zona. I guantini proteggono una superficie più ampia, ma un’imbottitura spessa rende più difficile chiudere la mano attorno a una sbarra larga. Provali con una serie breve e controlla che il materiale rimanga disteso.
 
-<!-- Affiliazione protezioni: <a class="btn" href="#" rel="sponsored noopener noreferrer" target="_blank">Confronta paracalli e guantini</a> -->
+<a class="inline-block py-3" href="https://link.amazon/B071Y6hm0" target="_blank" rel="sponsored noopener noreferrer">Vedi i paracalli su Amazon</a>
 
 ### Anelli da ginnastica con cinghie regolabili
 
@@ -42,13 +42,27 @@ Scegli una sbarra solida, adatta al carico e libera da spigoli taglienti. Regola
 
 Più resti verticale, più il movimento è facile. Annota la tacca delle cinghie e la posizione dei piedi per ripetere lo stesso esercizio la prossima volta.
 
-<!-- Affiliazione anelli: <a class="btn" href="#" rel="sponsored noopener noreferrer" target="_blank">Vedi gli anelli con cinghie</a> -->
+<a class="inline-block py-3" href="https://link.amazon/B0ilS0QI7" target="_blank" rel="sponsored noopener noreferrer">Vedi gli anelli in legno su Amazon</a>
 
 ### Corda, borraccia e asciugamano in microfibra
 
 Tieni la borraccia a portata di mano e riponi l’asciugamano in una tasca separata dalle cinghie. Se vuoi aggiungere un po’ di fiato al circuito, porta la corda. Cerca una superficie piana, asciutta e lontana dal passaggio delle persone. Prova tre intervalli di 30 secondi di salto alternati a 30 secondi di camminata.
 
-<!-- Affiliazione accessori: <a class="btn" href="#" rel="sponsored noopener noreferrer" target="_blank">Vedi gli accessori per il circuito</a> -->
+<a class="inline-block py-3" href="https://link.amazon/B020vtgKF" target="_blank" rel="sponsored noopener noreferrer">Vedi la corda per saltare su Amazon</a>
+
+## Per fare un salto di livello (intermedi e avanzati)
+
+### Cinghie in sospensione (TRX)
+
+Se vuoi alternare rematori e lavoro per il core, puoi portare le cinghie al posto degli anelli. Fissale a un supporto adatto seguendo le istruzioni del produttore. Per provare il plank in sospensione, regola le staffe poco sopra il terreno, inserisci i piedi e solleva le ginocchia. Parti con tenute brevi e fermati appena il bacino inizia a cedere.
+
+<a class="inline-block py-3" href="https://link.amazon/B04iZm2V7" target="_blank" rel="sponsored noopener noreferrer">Vedi le cinghie TRX su Amazon</a>
+
+### Giubbotto zavorrato
+
+Quando completi tutte le serie di squat o piegamenti con una tecnica stabile, prova un carico leggero solo nella prima serie. Regola il giubbotto perché resti aderente senza ostacolare il respiro. Mantieni lo stesso numero di ripetizioni mentre ti abitui al peso.
+
+<a class="inline-block py-3" href="https://link.amazon/B04vu0Xgp" target="_blank" rel="sponsored noopener noreferrer">Vedi il giubbotto zavorrato su Amazon</a>
 
 ## Cosa cambia in base alla stagione
 
@@ -61,3 +75,5 @@ Tieni la borraccia a portata di mano e riponi l’asciugamano in una tasca separ
   <p>Controlla se ci sono sbarre basse, parallele e una fontanella. Potresti lasciare a casa gli anelli.</p>
   <a class="inline-block py-3" href="/#mappa">Trova un parco vicino a te →</a>
 </aside>
+
+<p class="border-t pt-4 text-sm text-gray-700">In qualità di Affiliato Amazon, ricevo un guadagno dagli acquisti idonei.</p>
