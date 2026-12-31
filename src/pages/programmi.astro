@@ -21,12 +21,12 @@ const programmi = (["Uomo", "Donna"] as const).map((nome) => {
   return {
     nome, id,
     esercizi: [
-      ["Riscaldamento articolare", "", "5–10 min", "—", []],
-      ["Australian Pull-Up", "Trazioni orizzontali alla sbarra bassa", uomo ? "3–4 × 8–12" : "3 × 6–10", "90″", [tecniche.australian, tecniche.trazioni]],
-      ["Piegamenti inclinati", uomo ? "Inclined Push-Up su sbarra bassa o parallela" : "Su sbarra alta o panca", "3 × 8–12", "90″", [tecniche.piegamenti]],
-      [uomo ? "Dip assistiti / Bench Dip" : "Bench Dip / Dip facilitati", uomo ? "Alle parallele o su panca" : "", "3 × 6–10", "90″", [tecniche.dip]],
-      ["Squat a corpo libero", "", "3–4 × 12–15", "60″", [tecniche.squat]],
-      [uomo ? "Plank addominali" : "Plank isometrico", "", "3 × 30–45″", "60″", []],
+      ["Riscaldamento articolare", "", "8–10 min", "—", [], "Riduci il raggio delle rotazioni, poi amplialo gradualmente senza forzare."],
+      ["Australian Pull-Up", "Trazioni orizzontali alla sbarra bassa", uomo ? "3–4 × 8–12" : "3 × 6–10", "90″", [tecniche.australian, tecniche.trazioni], "Tieni il busto più verticale per facilitare la tirata. Avvicinalo all’orizzontale per aumentare il carico."],
+      ["Piegamenti inclinati", uomo ? "Inclined Push-Up su sbarra bassa o parallela" : "Su sbarra alta o panca", "3 × 8–12", "90″", [tecniche.piegamenti], "Alza l’appoggio delle mani per alleggerire la spinta. Abbassalo di poco per progredire."],
+      [uomo ? "Dip assistiti / Bench Dip" : "Bench Dip / Dip facilitati", uomo ? "Alle parallele o su panca" : "", "3 × 6–10", "90″", [tecniche.dip], "Aiutati con i piedi a terra e limita la discesa. Riduci la spinta delle gambe quando controlli il movimento."],
+      ["Squat a corpo libero", "", "3–4 × 12–15", "60″", [tecniche.squat], "Usa una panca alta come riferimento. Passa a una più bassa se mantieni i talloni a terra."],
+      [uomo ? "Plank addominali" : "Plank isometrico", "", "3 × 30–45″", "60″", [], "Appoggia gli avambracci su una panca stabile. Abbassa l’appoggio fino a terra mantenendo il bacino in linea."],
     ] as const,
   };
 });
@@ -42,11 +42,47 @@ const programmi = (["Uomo", "Donna"] as const).map((nome) => {
       <h1 class="max-w-3xl">Schede di Allenamento <span>Calisthenics Base</span></h1>
       <p class="max-w-xl text-lg">Inizia oggi a corpo libero nel parco più vicino a te. 2 routine full-body concrete, senza attrezzi costosi.</p>
       <div class="mt-6 flex flex-wrap gap-3">
+        <a class="btn" href="#riscaldamento">Riscaldamento</a>
         {programmi.map(({ nome, id }) => <a class="btn" href={`#${id}`}>Scheda {nome}</a>)}
       </div>
     </div>
   </div>
   <div class="wrap">
+    <div class="lettura">
+      <section>
+        <h2>Cos'è il Calisthenics al parco e cosa aspettarti davvero</h2>
+        <p>Prova un piegamento con le mani su una sbarra all’altezza del petto. Poi ripetilo su una sbarra più bassa. A parità di peso, nel secondo caso le braccia sostengono una quota maggiore del corpo. È il principio che rende così pratico allenarsi su sbarre e parallele. Con pochi appoggi puoi dosare lo sforzo e allenare spinte, tirate ed equilibrio.</p>
+        <p>La <strong>forza relativa</strong> è la forza che riesci a esprimere rispetto al tuo peso. La usi per spostare il corpo nello spazio. Su molti macchinari una guida determina la traiettoria e un sedile sostiene il busto. Alla sbarra devi anche stabilizzare le spalle e tenere allineati torace e bacino con i muscoli del tronco, il core.</p>
+        <p><strong>Nelle prime 4–8 settimane</strong> cerca segnali concreti. Riesci a scendere senza perdere l’allineamento? Le spalle oscillano meno? Una ripetizione in più alla stessa inclinazione può indicare che stai costruendo forza. Coordinazione e stabilità spesso migliorano prima dei cambiamenti visibili, con tempi diversi per ciascuno.</p>
+      </section>
+
+      <section class="panel bg-amber-50">
+        <h2>Sicurezza, rischi e prevenzione</h2>
+        <p><strong>Prima di appenderti</strong> controlla che gli appoggi siano stabili e il terreno regolare. Il freddo può ridurre la sensibilità delle mani. Prova la presa con i piedi a terra e, se la sbarra è bagnata o scivolosa, rimanda le sospensioni.</p>
+        <p><strong>Evita di accelerare troppo.</strong> I muscoli possono guadagnare forza prima che i tendini si adattino al carico. Forzare trazioni complete e dip profondi aumenta il rischio di fastidi alle spalle e ai tendini del gomito, come epitrocleite ed epicondilite.</p>
+        <p><strong>Niente slanci (kipping).</strong> Se per salire devi dondolare le gambe, scegli una variante più facile. Fermati con 1–2 ripetizioni pulite in riserva.</p>
+        <p class="border-t border-amber-300 pt-4"><strong>Dolore acuto a un’articolazione? Fermati.</strong> Distinguilo dal bruciore muscolare da sforzo. Riprendi solo senza dolore, riducendo l’ampiezza del movimento o il numero di serie. Se il dolore persiste o ritorna, rivolgiti a un professionista sanitario.</p>
+      </section>
+
+      <section>
+        <h2>Perché si parte in Total Body</h2>
+        <p>Con una scheda full body alleni gambe, tronco e parte superiore nella stessa seduta. Ripetendo i gesti tre volte a settimana puoi correggere subito un dettaglio, come la posizione dei piedi nel rematore. Allenandoti <strong>lunedì, mercoledì e venerdì</strong> alla stessa ora hai almeno 48 ore tra le sedute.</p>
+        <p>Inizia dal numero più basso di serie e ripetizioni. Segna l’altezza della sbarra e dove metti i piedi. Quando controlli tutta la discesa, prova ad aggiungere una ripetizione a una serie. Se arrivi al limite alto in tutte le serie con margine, abbassa leggermente l’appoggio dei piegamenti e riparti dal limite basso.</p>
+      </section>
+
+      <section id="riscaldamento" class="panel bg-lime-50">
+        <strong class="text-sm text-green-800">Obbligatorio prima di ogni scheda</strong>
+        <h2 class="mt-2">Riscaldamento pratico · 8–10 minuti</h2>
+        <ol class="mt-5 grid list-decimal gap-4 pl-6 leading-relaxed marker:font-bold">
+          <li><strong>Polsi e dita · 1–2 minuti.</strong> Apri e chiudi le mani, poi ruota i polsi in entrambe le direzioni.</li>
+          <li><strong>Spalle e torace · 2 minuti.</strong> Esegui circonduzioni sempre più ampie e apri le braccia inspirando.</li>
+          <li><strong>Scapole · 2 serie da 8–10.</strong> Con le mani sulla sbarra bassa e i gomiti distesi, avvicina le scapole e poi spingi via il petto dalla sbarra. In alternativa esegui trazioni scapolari con i piedi in appoggio.</li>
+          <li><strong>Anche e caviglie · 2 serie da 10.</strong> Scendi lentamente in squat mantenendo i talloni a terra e lascia avanzare le ginocchia nella direzione dei piedi.</li>
+          <li><strong>Prova dei primi esercizi.</strong> Fai una serie leggera di rematori e una di piegamenti con il corpo quasi verticale.</li>
+        </ol>
+      </section>
+      <p>Scegli una scheda per seduta. Tocca le infografiche per ingrandirle e confrontare le tre fasi del movimento.</p>
+    </div>
     <div class="my-8 grid gap-6 lg:grid-cols-2">
       {programmi.map(({ nome, id, esercizi }) => (
         <section id={id} class="min-w-0 scroll-mt-4 rounded-2xl border border-gray-200 shadow-sm">
@@ -54,12 +90,17 @@ const programmi = (["Uomo", "Donna"] as const).map((nome) => {
             <h2>{nome} · Scheda Full Body Base</h2>
             <p class="mt-2 font-bold text-green-800">3 volte a settimana</p>
           </div>
+          <ul class="grid gap-2 bg-lime-50 p-5 text-sm leading-relaxed">
+            <li><strong>Ritmo.</strong> Scendi in 2–3 secondi, fai una breve pausa e spingi o tira con decisione e controllo.</li>
+            <li><strong>Recupero.</strong> 90 secondi per tirate e spinte, 60 per gambe e core.</li>
+            <li><strong>Sforzo (buffer).</strong> Chiudi ogni serie con 1–2 ripetizioni pulite in riserva.</li>
+          </ul>
           <table class="w-full text-sm sm:text-base">
             <caption class="sr-only">Esercizi e recuperi della scheda {nome}</caption>
             <thead class="dark text-xs sm:text-sm">
               <tr><th scope="col">Esercizio</th><th scope="col">Serie × rep</th><th scope="col">Recupero</th></tr>
             </thead>
-              {esercizi.map(([titolo, dettaglio, serie, pausa, immagini]) => (
+              {esercizi.map(([titolo, dettaglio, serie, pausa, immagini, nota]) => (
               <tbody>
                 <tr>
                   <th scope="row">{titolo}
@@ -67,6 +108,11 @@ const programmi = (["Uomo", "Donna"] as const).map((nome) => {
                   </th>
                   <td class="font-bold tabular-nums">{serie}</td>
                   <td>{pausa}</td>
+                </tr>
+                <tr>
+                  <td colspan="3" class="nota text-sm leading-relaxed text-gray-700">
+                    <strong>Adatta il movimento.</strong> {nota}
+                  </td>
                 </tr>
                 {immagini.map(({ src, alt }) => (
                   <tr>
@@ -85,19 +131,36 @@ const programmi = (["Uomo", "Donna"] as const).map((nome) => {
               ))}
           </table>
           <p class="p-4 text-sm text-gray-600">Rep = ripetizioni · ″ = secondi</p>
+          <a class="mx-4 mb-3 inline-flex min-h-11 items-center font-bold underline underline-offset-4" href="#recupero">Vai al defaticamento ↓</a>
         </section>
       ))}
     </div>
+    <div class="lettura">
+      <section id="recupero" class="panel bg-lime-50">
+        <h2>Defaticamento e recupero · 5 minuti</h2>
+        <p><strong>Primi 2 minuti.</strong> Se le spalle lo tollerano, prova una sospensione passiva leggera (dead hang) per distendere schiena e spalle. Tieni i piedi parzialmente in appoggio e alterna due tenute da 20–30 secondi a brevi pause. Se senti fastidio, cammina lentamente.</p>
+        <p><strong>Ultimi 3 minuti.</strong> Dedica un minuto a ciascuna zona, alternando i lati. Per il petto appoggia una mano a un palo e ruota appena il busto. Per i dorsali porta il bacino indietro con le mani sulla sbarra bassa. Per le gambe fai un affondo corto tenendo il tallone posteriore a terra. Respira senza molleggiare.</p>
+        <p>Bevi dopo la seduta e cura la regolarità del sonno. Nei giorni di riposo basta una passeggiata. Se la fatica altera ancora la tecnica, concediti un giorno in più.</p>
+      </section>
+      <section>
+        <h2>E dopo le basi?</h2>
+        <p>Quando ripeti le serie con controllo e recuperi bene, puoi dedicare più tempo a un obiettivo. Una divisione Upper/Lower alterna parte superiore e gambe. Una divisione Spinta/Tirata separa il lavoro per i dip da quello per le trazioni.</p>
+        <p>Puoi puntare alla prima trazione completa o aumentare gradualmente la profondità dei dip alle parallele entro un’ampiezza confortevole. Anelli, esercizi zavorrati e prime tenute isometriche come la squadra raccolta sono possibilità da introdurre una alla volta.</p>
+        <p class="border-l-4 border-lime-400 pl-4 font-bold">Questa pagina ti dà basi solide e sicure per partire subito. Stiamo lavorando ai percorsi completi strutturati per livello e obiettivo (Uomo e Donna).</p>
+      </section>
+    </div>
     <aside class="dark flex flex-wrap items-center justify-between gap-5 rounded-2xl p-6">
-      <p class="max-w-xl"><strong>Ti servono elastici o paracalli per le sbarre?</strong><br />Leggi la nostra guida all'Attrezzatura Essenziale da zaino con i migliori consigli.</p>
+      <p class="max-w-xl"><strong>Ti servono elastici, magnesite o paracalli per le sbarre?</strong><br />Leggi la nostra guida all'Attrezzatura Essenziale da zaino con i migliori consigli.</p>
       <a class="btn" href="/guide/cosa-portare-nello-zaino-calisthenics/">Scopri l’attrezzatura</a>
-    </aside>
-    <aside class="panel mt-5">
-      <p><strong>In arrivo:</strong> Programmi completi, progressioni avanzate e schede specifiche uomo/donna per obiettivi di forza e definizione.</p>
     </aside>
   </div>
 </Layout>
 <style>
+  .lettura { max-width: 46rem; margin: 2.5rem auto; display: grid; gap: 2rem; }
+  .lettura section { scroll-margin-top: 1rem; }
+  .lettura p { margin-top: 1rem; line-height: 1.75; }
+  td.nota { width: auto; white-space: normal; text-align: left; padding: .8rem; }
+  td.tecnica p { padding: .5rem; }
   th, td { padding: 1rem clamp(.25rem, 1.4vw, 1rem); }
   th:first-child { padding-left: .75rem; overflow-wrap: anywhere; }
   td.tecnica { width: auto; padding: 0 0 1rem; white-space: normal; }
