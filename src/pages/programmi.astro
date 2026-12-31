@@ -1,0 +1,82 @@
+---
+import { existsSync } from "node:fs";
+import Layout from "../components/Layout.astro";
+
+const programmi = (["Uomo", "Donna"] as const).map((nome) => {
+  const uomo = nome === "Uomo";
+  const id = nome.toLowerCase();
+  const immagine = `/images/calisthenics-base-${id}.webp`;
+  return {
+    nome, id,
+    immagine: existsSync(`public${immagine}`) ? immagine : null,
+    esercizi: [
+      ["Riscaldamento articolare", "", "5–10 min", "—"],
+      ["Australian Pull-Up", "Trazioni orizzontali alla sbarra bassa", uomo ? "3–4 × 8–12" : "3 × 6–10", "90″"],
+      ["Piegamenti inclinati", uomo ? "Inclined Push-Up su sbarra bassa o parallela" : "Su sbarra alta o panca", "3 × 8–12", "90″"],
+      [uomo ? "Dip assistiti / Bench Dip" : "Bench Dip / Dip facilitati", uomo ? "Alle parallele o su panca" : "", "3 × 6–10", "90″"],
+      ["Squat a corpo libero", "", "3–4 × 12–15", "60″"],
+      [uomo ? "Plank addominali" : "Plank isometrico", "", "3 × 30–45″", "60″"],
+    ],
+  };
+});
+---
+<Layout
+  title="Schede di Allenamento Calisthenics Base: Uomo e Donna al Parco"
+  exactTitle
+  description="Due schede gratuite di calisthenics per uomo e donna al parco. Allenati a corpo libero tre volte a settimana con esercizi, serie, ripetizioni e recuperi."
+>
+  <div class="dark py-12">
+    <div class="wrap">
+      <span class="rounded-full bg-[#bcfa38] px-3 py-1 text-sm font-bold text-black">Gratuito</span>
+      <h1 class="max-w-3xl">Schede di Allenamento <span>Calisthenics Base</span></h1>
+      <p class="max-w-xl text-lg">Inizia oggi a corpo libero nel parco più vicino a te. 2 routine full-body concrete, senza attrezzi costosi.</p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        {programmi.map(({ nome, id }) => <a class="btn" href={`#${id}`}>Scheda {nome}</a>)}
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="my-8 grid gap-6 lg:grid-cols-2">
+      {programmi.map(({ nome, id, immagine, esercizi }) => (
+        <section id={id} class="min-w-0 scroll-mt-4 rounded-2xl border border-gray-200 shadow-sm">
+          <div class="p-5">
+            <h2>{nome} · Scheda Full Body Base</h2>
+            <p class="mt-2 font-bold text-green-800">3 volte a settimana</p>
+          </div>
+          {immagine && <img src={immagine} alt={`Scheda Calisthenics Base ${nome} Full Body al Parco`} class="rounded-lg shadow border" loading="lazy" />}
+          <table class="w-full text-sm sm:text-base">
+            <caption class="sr-only">Esercizi e recuperi della scheda {nome}</caption>
+            <thead class="dark text-xs sm:text-sm">
+              <tr><th scope="col">Esercizio</th><th scope="col">Serie × rep</th><th scope="col">Recupero</th></tr>
+            </thead>
+            <tbody>
+              {esercizi.map(([titolo, dettaglio, serie, pausa]) => (
+                <tr>
+                  <th scope="row">{titolo}
+                    {dettaglio && <span class="mt-1 block text-sm font-normal text-gray-600">{dettaglio}</span>}
+                  </th>
+                  <td class="font-bold tabular-nums">{serie}</td>
+                  <td>{pausa}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p class="p-4 text-sm text-gray-600">Rep = ripetizioni · ″ = secondi</p>
+        </section>
+      ))}
+    </div>
+    <aside class="dark flex flex-wrap items-center justify-between gap-5 rounded-2xl p-6">
+      <p class="max-w-xl"><strong>Ti servono elastici o paracalli per le sbarre?</strong><br />Leggi la nostra guida all'Attrezzatura Essenziale da zaino con i migliori consigli.</p>
+      <a class="btn" href="/guide/cosa-portare-nello-zaino-calisthenics/">Scopri l’attrezzatura</a>
+    </aside>
+    <aside class="panel mt-5">
+      <p><strong>In arrivo:</strong> Programmi completi, progressioni avanzate e schede specifiche uomo/donna per obiettivi di forza e definizione.</p>
+    </aside>
+  </div>
+</Layout>
+<style>
+  th, td { padding: 1rem clamp(.25rem, 1.4vw, 1rem); }
+  th:first-child { padding-left: .75rem; overflow-wrap: anywhere; }
+  td { white-space: nowrap; width: 1%; }
+  td:last-child, th:last-child { text-align: center; }
+</style>

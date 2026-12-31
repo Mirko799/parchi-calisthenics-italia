@@ -1,6 +1,4 @@
 ---
-import { guideUrl } from "../guide";
-import Plus from "@lucide/astro/icons/plus";
 import Menu from "@lucide/astro/icons/menu";
 import "@fontsource-variable/manrope";
 import "@fontsource/barlow-condensed/800.css";
@@ -49,17 +47,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
           </strong>
         </a>
         <nav id="links" class="hidden md:flex gap-4 lg:gap-8">
-          <a href="/#mappa">Mappa</a>
           <a href="/#regioni">Regioni</a>
-          <a href="/guide/">Guide</a>
-          <a href={guideUrl} target="_blank" rel="noopener noreferrer">
-            Guida PDF
-          </a>
+          <a href="/#mappa">Mappa</a>
+          <a href="/guide/">Blog</a>
+          <a href="/guide/cosa-portare-nello-zaino-calisthenics/">Attrezzatura</a>
+          <a href="/programmi/">Programmi</a>
         </nav>
-        <a href="/segnala/" class="btn ml-auto md:ml-0">
-          <Plus size={19} /> Segnala
-          <span class="hidden sm:inline"> un parco</span>
-        </a>
         <button
           id="menuToggle"
           aria-controls="links"

@@ -308,7 +308,7 @@ const { parks, home } = Astro.props;
       }
       map.setView(
         locationPoint,
-        Math.min(16, map.getBoundsZoom(bounds, false, [64, 100])),
+        Math.min(16, map.getBoundsZoom(bounds, false, L.point(64, 100))),
         { animate: false },
       );
       return;
