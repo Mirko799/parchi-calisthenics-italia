@@ -1,22 +1,33 @@
 ---
-import { existsSync } from "node:fs";
+import { Image } from "astro:assets";
+import australian from "../assets/programmi/australian-pull-up.jpeg";
+import trazioni from "../assets/programmi/trazioni-alla-sbarra.jpeg";
+import piegamenti from "../assets/programmi/piegamenti-inclinati.jpeg";
+import dip from "../assets/programmi/dip-parallele.jpeg";
+import squat from "../assets/programmi/squat.jpeg";
 import Layout from "../components/Layout.astro";
+
+const tecniche = {
+  australian: { src: australian, alt: "Australian Pull-Up in 3 fasi alla sbarra bassa per le trazioni orizzontali" },
+  trazioni: { src: trazioni, alt: "Esecuzione tecnica in 3 fasi delle trazioni alla sbarra" },
+  piegamenti: { src: piegamenti, alt: "Piegamenti inclinati con le mani in appoggio rialzato in 3 fasi" },
+  dip: { src: dip, alt: "Esecuzione in 3 fasi dei dip alle parallele" },
+  squat: { src: squat, alt: "Squat a corpo libero in 3 fasi dalla posizione eretta alla discesa e risalita" },
+};
 
 const programmi = (["Uomo", "Donna"] as const).map((nome) => {
   const uomo = nome === "Uomo";
   const id = nome.toLowerCase();
-  const immagine = `/images/calisthenics-base-${id}.webp`;
   return {
     nome, id,
-    immagine: existsSync(`public${immagine}`) ? immagine : null,
     esercizi: [
-      ["Riscaldamento articolare", "", "5–10 min", "—"],
-      ["Australian Pull-Up", "Trazioni orizzontali alla sbarra bassa", uomo ? "3–4 × 8–12" : "3 × 6–10", "90″"],
-      ["Piegamenti inclinati", uomo ? "Inclined Push-Up su sbarra bassa o parallela" : "Su sbarra alta o panca", "3 × 8–12", "90″"],
-      [uomo ? "Dip assistiti / Bench Dip" : "Bench Dip / Dip facilitati", uomo ? "Alle parallele o su panca" : "", "3 × 6–10", "90″"],
-      ["Squat a corpo libero", "", "3–4 × 12–15", "60″"],
-      [uomo ? "Plank addominali" : "Plank isometrico", "", "3 × 30–45″", "60″"],
-    ],
+      ["Riscaldamento articolare", "", "5–10 min", "—", []],
+      ["Australian Pull-Up", "Trazioni orizzontali alla sbarra bassa", uomo ? "3–4 × 8–12" : "3 × 6–10", "90″", [tecniche.australian, tecniche.trazioni]],
+      ["Piegamenti inclinati", uomo ? "Inclined Push-Up su sbarra bassa o parallela" : "Su sbarra alta o panca", "3 × 8–12", "90″", [tecniche.piegamenti]],
+      [uomo ? "Dip assistiti / Bench Dip" : "Bench Dip / Dip facilitati", uomo ? "Alle parallele o su panca" : "", "3 × 6–10", "90″", [tecniche.dip]],
+      ["Squat a corpo libero", "", "3–4 × 12–15", "60″", [tecniche.squat]],
+      [uomo ? "Plank addominali" : "Plank isometrico", "", "3 × 30–45″", "60″", []],
+    ] as const,
   };
 });
 ---
@@ -37,20 +48,19 @@ const programmi = (["Uomo", "Donna"] as const).map((nome) => {
   </div>
   <div class="wrap">
     <div class="my-8 grid gap-6 lg:grid-cols-2">
-      {programmi.map(({ nome, id, immagine, esercizi }) => (
+      {programmi.map(({ nome, id, esercizi }) => (
         <section id={id} class="min-w-0 scroll-mt-4 rounded-2xl border border-gray-200 shadow-sm">
           <div class="p-5">
             <h2>{nome} · Scheda Full Body Base</h2>
             <p class="mt-2 font-bold text-green-800">3 volte a settimana</p>
           </div>
-          {immagine && <img src={immagine} alt={`Scheda Calisthenics Base ${nome} Full Body al Parco`} class="rounded-lg shadow border" loading="lazy" />}
           <table class="w-full text-sm sm:text-base">
             <caption class="sr-only">Esercizi e recuperi della scheda {nome}</caption>
             <thead class="dark text-xs sm:text-sm">
               <tr><th scope="col">Esercizio</th><th scope="col">Serie × rep</th><th scope="col">Recupero</th></tr>
             </thead>
-            <tbody>
-              {esercizi.map(([titolo, dettaglio, serie, pausa]) => (
+              {esercizi.map(([titolo, dettaglio, serie, pausa, immagini]) => (
+              <tbody>
                 <tr>
                   <th scope="row">{titolo}
                     {dettaglio && <span class="mt-1 block text-sm font-normal text-gray-600">{dettaglio}</span>}
@@ -58,8 +68,21 @@ const programmi = (["Uomo", "Donna"] as const).map((nome) => {
                   <td class="font-bold tabular-nums">{serie}</td>
                   <td>{pausa}</td>
                 </tr>
+                {immagini.map(({ src, alt }) => (
+                  <tr>
+                    <td colspan="3" class="tecnica">
+                      {src === trazioni && <p class="mb-2 text-sm font-bold">Progressione facoltativa · Trazioni alla sbarra</p>}
+                      {src === dip && <p class="mb-2 text-sm font-bold">Variante alle parallele</p>}
+                      <a href={src.src} class="block" aria-label={`Ingrandisci: ${alt}`}>
+                        <Image src={src} alt={alt} widths={[480, 768, 1152, 1728]}
+                          sizes="(min-width: 1024px) 48vw, 90vw" format="webp"
+                          loading="lazy" class="block h-auto w-full rounded-xl shadow-sm" />
+                      </a>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
               ))}
-            </tbody>
           </table>
           <p class="p-4 text-sm text-gray-600">Rep = ripetizioni · ″ = secondi</p>
         </section>
@@ -77,6 +100,7 @@ const programmi = (["Uomo", "Donna"] as const).map((nome) => {
 <style>
   th, td { padding: 1rem clamp(.25rem, 1.4vw, 1rem); }
   th:first-child { padding-left: .75rem; overflow-wrap: anywhere; }
+  td.tecnica { width: auto; padding: 0 0 1rem; white-space: normal; }
   td { white-space: nowrap; width: 1%; }
   td:last-child, th:last-child { text-align: center; }
 </style>
