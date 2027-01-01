@@ -14,11 +14,11 @@ const title = "Parchi calisthenics " + where;
 const faq = [
   [
     "Dove allenarsi a corpo libero " + where + "?",
-    list.map((x) => x.name + " (" + x.address + ")").join(", ") + ".",
+    list.map((x) => x.address ? x.name + " (" + x.address + ")" : x.name).join(", ") + ".",
   ],
   [
     "Quante aree sono gratuite " + where + "?",
-    "Le schede indicano " +
+    list.every((x) => x.access == null) ? "La gratuità dell’accesso è da verificare." : "Le schede indicano " +
       list.filter((x) => x.access === "gratuito").length +
       " aree gratuite su " +
       list.length +

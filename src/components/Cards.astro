@@ -24,11 +24,11 @@ interface Props {
         <ArrowUpRight class="card-icon" />
       </div>
       <h3>{p.name}</h3>
-      <p class="text-sm">{p.address}</p>
+      <p class="text-sm">{p.address ?? "Indirizzo da confermare"}</p>
       <Badges park={p} />
       <div class="card-bottom">
-        <span class="capitalize">{p.access}</span>
-        <span>★ {p.condition_rating}/5</span>
+        <span class="capitalize">{p.access ?? "Accesso da verificare"}</span>
+        {p.condition_rating != null && <span>★ {p.condition_rating}/5</span>}
       </div>
     </a>
   ))}
