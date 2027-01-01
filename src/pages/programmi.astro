@@ -1,4 +1,5 @@
 ---
+import ManualiSection from "../components/ManualiSection.astro";
 import { Image } from "astro:assets";
 import australian from "../assets/programmi/australian-pull-up.jpeg";
 import trazioni from "../assets/programmi/trazioni-alla-sbarra.jpeg";
@@ -149,6 +150,7 @@ const programmi = (["Uomo", "Donna"] as const).map((nome) => {
         <p class="border-l-4 border-lime-400 pl-4 font-bold">Questa pagina ti dà basi solide e sicure per partire subito. Stiamo lavorando ai percorsi completi strutturati per livello e obiettivo (Uomo e Donna).</p>
       </section>
     </div>
+    <ManualiSection />
     <aside class="dark flex flex-wrap items-center justify-between gap-5 rounded-2xl p-6">
       <p class="max-w-xl"><strong>Ti servono elastici, magnesite o paracalli per le sbarre?</strong><br />Leggi la nostra guida all'Attrezzatura Essenziale da zaino con i migliori consigli.</p>
       <a class="btn" href="/guide/cosa-portare-nello-zaino-calisthenics/">Scopri l’attrezzatura</a>

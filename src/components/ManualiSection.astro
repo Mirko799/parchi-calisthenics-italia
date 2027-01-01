@@ -1,0 +1,95 @@
+---
+import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+const prodotti = [
+  {
+    titolo: "L'Enciclopedia del Calisthenics — Metodo P.A.R.C.O.",
+    descrizione: "Dal principiante assoluto all'atleta autonomo (45 pagine + Diario Digitale 12 settimane)",
+    prezzo: "19,90 €",
+    listino: "29 €",
+    pulsante: "Acquista l'Enciclopedia",
+    url: "https://piufortedopoi40conmirko.it/b/9Kcib",
+  },
+  {
+    titolo: "Da Zero alla Prima Trazione Pulita",
+    descrizione: "Protocollo verticale di 8 settimane (33 pagine + Diario Digitale con tracciamento elastici)",
+    prezzo: "12 €",
+    listino: "19 €",
+    pulsante: "Inizia il protocollo trazioni",
+    url: "https://piufortedopoi40conmirko.it/b/1OR5a",
+  },
+  {
+    titolo: "Bundle Completo Calisthenics al Parco",
+    descrizione: "Entrambi i manuali (78 pagine) + entrambi i Diari Digitali interattivi",
+    prezzo: "27 €",
+    listino: "48 €",
+    separati: "31,90 €",
+    pulsante: "Prendi il Bundle e risparmia",
+    url: "https://piufortedopoi40conmirko.it/b/eyI8r",
+  },
+];
+---
+
+<section id="manuali" class:list={["my-10", { compact }]}>
+  <h2 class="mb-5">Manuali e Protocolli <span>(Metodo P.A.R.C.O.)</span></h2>
+  <div class="prodotti">
+    {prodotti.map((p) => (
+      <article class:list={["panel shadow-sm", { dark: p.separati }]}>
+        <div>
+          {p.separati && <span class="badge">MIGLIOR VALORE</span>}
+          <h3>{p.titolo}</h3>
+          <p class="mt-2 text-sm">{p.descrizione}</p>
+        </div>
+        <div class="prezzo">
+          <strong class="display">{p.prezzo}</strong>
+          <span>
+            {p.separati && <span class="block">{p.separati} separati</span>}
+            <s>{p.listino}</s> di listino
+          </span>
+        </div>
+        <a class="btn" href={p.url} target="_blank" rel="noopener noreferrer">
+          {p.pulsante} <ArrowUpRight size={17} class="shrink-0" aria-hidden="true" />
+        </a>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  h2 span { display: inline-block; }
+  .prodotti, article { display: grid; gap: 1rem; }
+  article { grid-template-rows: 1fr auto auto; }
+  h3 { line-height: 1.25; text-wrap: balance; }
+  .badge {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--ink);
+    font-size: .72rem;
+    font-weight: 850;
+    letter-spacing: .06em;
+    border-radius: 2rem;
+    padding: .3rem .7rem;
+    margin-bottom: .75rem;
+  }
+  .prezzo { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; font-size: .875rem; }
+  .prezzo strong { font-size: 2.5rem; }
+  .dark strong { color: var(--accent); }
+  .btn { white-space: normal; text-align: center; min-height: 48px; padding-inline: .75rem; }
+  article:not(.dark) .btn { background: var(--ink); color: white; }
+  article:not(.dark) .btn:hover { color: var(--accent); }
+  .compact h2 { font-size: 1.875rem; }
+  .compact article { padding: 1rem; gap: .75rem; }
+  .compact h3 { font-size: 1.05rem; }
+  .compact .prezzo strong { font-size: 2rem; }
+  .compact .prodotti { gap: .6rem; }
+  @media (min-width: 60rem) {
+    .prodotti { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .compact .prodotti { grid-template-columns: 1fr; }
+    .compact article { grid-template: auto / 1fr 13rem 16rem; align-items: center; }
+  }
+</style>
