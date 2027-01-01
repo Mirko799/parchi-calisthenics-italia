@@ -1,5 +1,7 @@
 ---
 layout: ../../components/Article.astro
+cover: /images/guide/guida-iniziare.webp
+coverAlt: Atleta adulto sotto le sbarre di un parco alberato
 order: 1
 topic: Dopo i 40
 title: "Calisthenics al parco dopo i 40 anni: come iniziare in sicurezza senza infortuni"

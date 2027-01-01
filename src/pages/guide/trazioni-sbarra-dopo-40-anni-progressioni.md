@@ -1,5 +1,7 @@
 ---
 layout: ../../components/Article.astro
+cover: /images/guide/guida-trazioni.webp
+coverAlt: Atleta con i capelli grigi durante una trazione alla sbarra
 order: 4
 topic: Tecnica alle sbarre
 title: "Trazioni alla sbarra dopo i 40 anni: progressioni facili per fare la prima (e proteggere le spalle)"

@@ -1,5 +1,7 @@
 ---
 layout: ../../components/Article.astro
+cover: /images/guide/guida-zaino.webp
+coverAlt: Zaino aperto con anelli in legno ed elastici
 order: 10
 topic: Accessori per le sbarre
 title: "Cosa portare nello zaino per allenarsi al parco: attrezzatura essenziale e consigli pratici"

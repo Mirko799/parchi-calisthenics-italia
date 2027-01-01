@@ -1,5 +1,7 @@
 ---
 layout: ../../components/Article.astro
+cover: /images/guide/guida-over-40.webp
+coverAlt: Piegamento inclinato alla sbarra bassa dopo i 40 anni
 order: 9
 topic: Scheda over 40
 title: "Calisthenics dopo i 40 anni: la guida pratica per iniziare in sicurezza"

@@ -1,5 +1,7 @@
 ---
 layout: ../../components/Article.astro
+cover: /images/guide/guida-circuito.webp
+coverAlt: Due atleti di corsa accanto alle sbarre del circuito
 order: 8
 topic: Allenamento funzionale
 title: "Allenamento funzionale e circuito militare al parco: guida e scheda pratica"

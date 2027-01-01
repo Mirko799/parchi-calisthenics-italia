@@ -2,9 +2,9 @@
 import Layout from "./Layout.astro";
 import WorkoutGuideBanner from "./WorkoutGuideBanner.astro";
 import { guideUrl } from "../guide";
-const { title, seoTitle, description, topic, invitation, exactTitle, keywords } = Astro.props.frontmatter;
+const { cover, coverAlt, title, seoTitle, description, topic, invitation, exactTitle, keywords } = Astro.props.frontmatter;
 ---
-<Layout title={seoTitle} exactTitle={exactTitle} description={description} schema={{"@type":"Article", headline:title, description, keywords}}>
+<Layout title={seoTitle} exactTitle={exactTitle} description={description} schema={{"@type":"Article", image:new URL(cover, Astro.site).href, headline:title, description, keywords}}>
   <article>
     <div class="dark py-12">
       <div class="wrap max-w-3xl">
@@ -14,6 +14,7 @@ const { title, seoTitle, description, topic, invitation, exactTitle, keywords } 
       </div>
     </div>
     <div class="wrap max-w-3xl">
+      <img src={cover} alt={coverAlt} width="820" height="369" fetchpriority="high" class="mt-8 w-full aspect-[20/9] object-cover rounded-2xl" />
       <div class="reading pt-6">
         <slot />
         {invitation && <p>{invitation} <a href={guideUrl} target="_blank" rel="noopener noreferrer">Più Forte Dopo i 40 con Mirko</a>.</p>}

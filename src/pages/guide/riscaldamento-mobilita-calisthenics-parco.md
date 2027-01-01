@@ -1,5 +1,7 @@
 ---
 layout: ../../components/Article.astro
+cover: /images/guide/guida-riscaldamento.webp
+coverAlt: Mobilità della spalla prima di allenarsi al parco
 order: 5
 topic: Mobilità
 title: "Riscaldamento e mobilità prima del calisthenics al parco: routine rapida da 10 minuti"

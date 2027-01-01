@@ -1,5 +1,7 @@
 ---
 layout: ../../components/Article.astro
+cover: /images/guide/guida-sbarre.webp
+coverAlt: Presa a due mani sulla sbarra per le prime trazioni
 order: 2
 topic: Scheda principianti
 title: "Scheda calisthenics principianti alle sbarre: progressioni facili per le prime 4 settimane"

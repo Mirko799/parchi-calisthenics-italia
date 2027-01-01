@@ -1,5 +1,7 @@
 ---
 layout: ../../components/Article.astro
+cover: /images/guide/guida-turni.webp
+coverAlt: Atleta che controlla il tempo di allenamento sul polso
 order: 6
 topic: Organizzazione
 title: "Come organizzare 3 allenamenti a settimana al parco se lavori su turni o hai poco tempo"

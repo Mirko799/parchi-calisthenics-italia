@@ -1,0 +1,35 @@
+---
+import ArrowRight from "@lucide/astro/icons/arrow-right";
+import type { MarkdownInstance } from "astro";
+
+type Guide = MarkdownInstance<{
+  cover: string;
+  order: number;
+  topic: string;
+  title: string;
+  description: string;
+}>;
+const guides = Object.values(
+  import.meta.glob<Guide>("../pages/guide/*.md", { eager: true }),
+).sort((a, b) => a.frontmatter.order - b.frontmatter.order);
+interface Props { featured?: boolean }
+const { featured = false } = Astro.props;
+const items = featured ? guides.slice(-3).reverse() : guides;
+const Heading = featured ? "h3" : "h2";
+---
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 pt-10">
+      {items.map(({ url, frontmatter: g }) => (
+        <a
+          class="panel guide-card flex flex-col items-start gap-4"
+          href={url + "/"}
+        >
+          <img src={g.cover} alt="" width="820" height="410" loading="lazy" class="w-full aspect-[2/1] object-cover rounded-xl" />
+          <span class="topic">{g.topic}</span>
+          <Heading class="display text-[32px]">{g.title}</Heading>
+          <p>{g.description}</p>
+          <strong class="card-bottom">
+            Leggi la guida <ArrowRight class="card-icon" />
+          </strong>
+        </a>
+      ))}
+    </div>

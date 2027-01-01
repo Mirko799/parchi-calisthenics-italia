@@ -1,5 +1,7 @@
 ---
 layout: ../../components/Article.astro
+cover: /images/guide/guida-corpo-libero.webp
+coverAlt: Squat a corpo libero sul prato
 order: 7
 topic: Primi passi
 title: "Allenamento a corpo libero al parco: la guida completa per iniziare da zero"

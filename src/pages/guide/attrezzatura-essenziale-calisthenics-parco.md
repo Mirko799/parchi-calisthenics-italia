@@ -1,5 +1,7 @@
 ---
 layout: ../../components/Article.astro
+cover: /images/guide/guida-attrezzatura.webp
+coverAlt: Scarpe, borraccia, asciugamano ed elastici sulla panchina
 order: 3
 topic: Attrezzatura
 title: "Attrezzatura essenziale per allenarsi al parco: cosa portare nello zaino"

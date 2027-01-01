@@ -79,18 +79,27 @@ summary {
   border-color: #94cb25;
 }
 .hero {
-  background:
-    linear-gradient(
-      90deg,
-      #0c110fff 6%,
-      #0c110fea 29%,
-      #0c110f96 46%,
-      transparent 73%
-    ),
-    url(/hero.webp) right 14% / max(80%, 960px) auto no-repeat,
-    #101513;
+  position: relative;
+  isolation: isolate;
+  background: var(--ink);
+  border-radius: 0 0 24px 24px;
   color: white;
   padding: clamp(52px, 5vw, 80px) 0;
+}
+.hero-photo, .hero::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 76% 15%;
+  border-radius: inherit;
+  z-index: -2;
+}
+.hero::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(90deg, #09100dfa, #09100dbd 42%, transparent 76%);
 }
 .hero h1 {
   font-size: clamp(54px, 6.1vw, 90px);
@@ -159,15 +168,7 @@ th {
   font-weight: 500;
 }
 @media (max-width: 900px) {
-  .hero {
-    background-size: cover, cover;
-    background-position:
-      center,
-      65% 12%;
-    background-image:
-      linear-gradient(90deg, #080e0bf5, #080e0b99 65%, #080e0b33),
-      url(/hero.webp);
-  }
+  .hero::before { background: linear-gradient(90deg, #080e0bf5, #080e0b99 65%, #080e0b33); }
 }
 @media (max-width: 767px) {
   nav.open {
@@ -518,19 +519,10 @@ button:focus-visible,
   .hero .wrap > p {
     font-size: 16px;
   }
-  .hero {
-    background-image:
-      linear-gradient(0deg, #0b100e 3%, #0b100edb 39%, #0b100e33 90%),
-      linear-gradient(90deg, #0b100ec9, transparent), url(/hero.webp);
-    background-position:
-      center,
-      center,
-      62% top;
-    background-size:
-      cover,
-      cover,
-      auto 85%;
-    background-repeat: no-repeat;
+  .hero-photo { object-position: 82% top; height: 80%; }
+  .hero::before {
+    background: linear-gradient(0deg, var(--ink) 21%, #0b100ebd 56%, #0b100e44),
+                linear-gradient(90deg, #0b100ecc, transparent);
   }
   .hero-actions {
     gap: 9px;
