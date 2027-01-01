@@ -1,5 +1,6 @@
 ---
 import { directions, hasCoordinates } from "../../directions";
+import ParkPhoto from "../../components/ParkPhoto.astro";
 import Badges from "../../components/Badges.astro";
 import Layout from "../../components/Layout.astro";
 import Cards from "../../components/Cards.astro";
@@ -61,6 +62,7 @@ const near = parks
       {p.name} · {p.city}
     </h1>
     <div class="panel park-info">
+      <ParkPhoto park={p} />
       <div>
         <p>{p.description}</p>
         <Badges park={p} />
@@ -81,8 +83,6 @@ const near = parks
             </span>
           ) : "Scheda di esempio con dati e coordinate da verificare."}
         </p>
-      </div>
-      <div>
         {routes.length > 0 && (
           <div
             class="routes"
@@ -139,3 +139,10 @@ const near = parks
     <ManualiSection compact />
   </div>
 </Layout>
+
+<style>
+  @media (min-width: 768px) {
+    .panel.park-info { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .park-info > div { min-width: 0; }
+  }
+</style>

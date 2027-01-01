@@ -1,6 +1,9 @@
-import parks from "./data/parks.json";
-export { parks };
-export type Park = (typeof parks)[number];
+import data from "./data/parks.json";
+export type Park = (typeof data)[number] & {
+  image?: string;
+  imageIsIllustrative?: boolean;
+};
+export const parks: Park[] = data;
 export const regions = [
   ...new Map(parks.map((p) => [p.region_slug, p.region])).entries(),
 ];
