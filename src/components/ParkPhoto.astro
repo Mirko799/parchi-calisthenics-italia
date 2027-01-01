@@ -4,11 +4,24 @@ import type { Park } from "../lib";
 
 interface Props { park: Park }
 const { park } = Astro.props;
-const coastal = ["rimini", "pescara", "livorno", "bari", "taranto", "salerno", "messina", "reggio-calabria", "siracusa", "cagliari"];
-const inland = ["verde", "urbano", "collina"];
-const scene = coastal.includes(park.city_slug) ? "mare" : inland[park.id % inland.length];
-const fallback = `/images/parchi/${scene}.webp`;
-const custom = park.image?.trim();
+// Scelte editoriali per ID stabile, indipendenti dall’ordine del database.
+const scenes: Record<string, number[]> = {
+  montagna: [43, 44, 56, 70, 71, 82, 83, 87, 93, 94, 95],
+  pineta: [15, 38, 41, 52, 62, 64, 67, 73, 75, 76, 85, 92],
+  mare: [14, 32, 40, 49, 51, 61, 66, 72, 74, 84, 86, 99],
+  collina: [19, 26, 34, 39, 50, 57, 58, 59, 60, 77, 78, 81, 91, 100],
+  tramonto: [4, 5, 8, 12, 17, 28, 36, 46, 54, 63, 68, 80, 90],
+  verde: [2, 3, 7, 9, 10, 13, 18, 20, 31, 45, 47, 55, 79],
+  "urbano-moderno": [6, 11, 22, 24, 27, 29, 35, 37, 42, 65, 69, 89, 96, 98],
+  urbano: [1, 16, 21, 23, 25, 30, 33, 48, 53, 88, 97, 101],
+};
+const scene = Object.keys(scenes).find(key => scenes[key].includes(park.id));
+const fallback = `/images/parchi/${scene ?? "verde"}.webp`;
+const image = park.image?.trim();
+// Sostituisci solo le illustrazioni di repertorio, preservando le foto specifiche.
+const stock = park.imageIsIllustrative === true &&
+  Object.keys(scenes).some(key => image === `/images/parchi/${key}.webp`);
+const custom = scene && stock ? undefined : image;
 const illustrative = !custom || park.imageIsIllustrative !== false;
 const place = `${park.name} (${park.city})`;
 const exampleAlt = `Sbarre da calisthenics all’aperto, immagine illustrativa per ${place}`;
