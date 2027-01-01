@@ -8,6 +8,8 @@ interface Props {
 const { compact = false } = Astro.props;
 const prodotti = [
   {
+    immagine: "/images/manuali/enciclopedia.webp",
+    alt: "Copertina dell’Enciclopedia del Calisthenics con atleta alle parallele",
     titolo: "L'Enciclopedia del Calisthenics — Metodo P.A.R.C.O.",
     descrizione: "Dal principiante assoluto all'atleta autonomo (45 pagine + Diario Digitale 12 settimane)",
     prezzo: "19,90 €",
@@ -16,6 +18,8 @@ const prodotti = [
     url: "https://piufortedopoi40conmirko.it/b/9Kcib",
   },
   {
+    immagine: "/images/manuali/prima-trazione.webp",
+    alt: "Copertina di Da Zero alla Prima Trazione Pulita con atleta alla sbarra",
     titolo: "Da Zero alla Prima Trazione Pulita",
     descrizione: "Protocollo verticale di 8 settimane (33 pagine + Diario Digitale con tracciamento elastici)",
     prezzo: "12 €",
@@ -24,6 +28,8 @@ const prodotti = [
     url: "https://piufortedopoi40conmirko.it/b/1OR5a",
   },
   {
+    immagine: "/images/manuali/bundle-parco.webp",
+    alt: "Bundle Metodo P.A.R.C.O. con l’Enciclopedia e il manuale sulla prima trazione",
     titolo: "Bundle Completo Calisthenics al Parco",
     descrizione: "Entrambi i manuali (78 pagine) + entrambi i Diari Digitali interattivi",
     prezzo: "27 €",
@@ -40,6 +46,7 @@ const prodotti = [
   <div class="prodotti">
     {prodotti.map((p) => (
       <article class:list={["panel shadow-sm", { dark: p.separati }]}>
+        <img src={p.immagine} alt={p.alt} width="720" height="480" loading="lazy" decoding="async" />
         <div>
           {p.separati && <span class="badge">MIGLIOR VALORE</span>}
           <h3>{p.titolo}</h3>
@@ -63,7 +70,8 @@ const prodotti = [
 <style>
   h2 span { display: inline-block; }
   .prodotti, article { display: grid; gap: 1rem; }
-  article { grid-template-rows: 1fr auto auto; }
+  article { grid-template-rows: auto 1fr auto auto; }
+  img { width: 100%; max-width: 24rem; justify-self: center; aspect-ratio: 3 / 2; border-radius: .75rem; }
   h3 { line-height: 1.25; text-wrap: balance; }
   .badge {
     display: inline-block;
@@ -87,9 +95,15 @@ const prodotti = [
   .compact h3 { font-size: 1.05rem; }
   .compact .prezzo strong { font-size: 2rem; }
   .compact .prodotti { gap: .6rem; }
+  @media (min-width: 36rem) {
+    .compact article { grid-template: auto auto / 30% 1fr; align-items: center; }
+    .compact img { grid-row: span 2; }
+    .compact .btn { grid-column: 1 / -1; }
+  }
   @media (min-width: 60rem) {
     .prodotti { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .compact .prodotti { grid-template-columns: 1fr; }
-    .compact article { grid-template: auto / 1fr 13rem 16rem; align-items: center; }
+    .compact article { grid-template: auto / 15% 1fr 13rem 16rem; }
+    .compact img, .compact .btn { grid-area: auto; }
   }
 </style>
